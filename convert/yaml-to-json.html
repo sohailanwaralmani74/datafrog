@@ -1,0 +1,58 @@
+---
+layout: main
+title: "YAML to JSON Converter | DataFrog"
+short_name: "YAML to JSON"
+description: "Convert YAML configuration, settings, and structured data into formatted JSON. Upload a YAML file or paste its contents, check parsing errors, and download the JSON result."
+keywords: "yaml to json, yaml to json converter, convert yaml to json online, yml to json, yaml parser"
+category: "YAML"
+date: "2026-08-22"
+updated: "2026-08-22"
+permalink: /yaml-to-json
+---
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+.converter-workspace{max-width:1120px;margin:0 auto;padding:2rem 1.25rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0f172a}
+.converter-workspace *{box-sizing:border-box}.converter-hero{text-align:center;margin-bottom:2rem}.converter-badge{display:inline-block;padding:.35rem .8rem;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:.8rem}.converter-hero h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.15;margin:0 0 .75rem;font-weight:800}.converter-hero p{max-width:790px;margin:0 auto 1rem;color:#475569;line-height:1.7}.privacy-note{display:inline-block;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:8px;padding:.6rem .85rem;font-size:.9rem}.converter-panel,.converter-guide{border:1px solid #e2e8f0;border-radius:14px;background:#fff;padding:clamp(1rem,3vw,1.5rem);box-shadow:0 3px 12px rgba(15,23,42,.04);margin-bottom:1.25rem}.converter-workspace label{display:block;font-weight:700;margin-bottom:.4rem}.converter-workspace textarea,.converter-workspace input[type=text],.converter-workspace select{width:100%;max-width:100%;padding:.75rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.converter-workspace textarea{font:.92rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}.converter-fields{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-bottom:1rem}.converter-fields>div{flex:1;min-width:220px}.converter-buttons{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}.converter-buttons button{padding:.72rem 1rem;border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px;font-weight:700;cursor:pointer;color:#0f172a}.converter-buttons button.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.converter-buttons button:hover{filter:brightness(.97)}.converter-status{min-height:1.5em;color:#475569;margin:.8rem 0 0}.converter-output-head{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:1rem 0 .45rem}.converter-guide{line-height:1.75;color:#334155}.converter-guide h2{font-size:1.35rem;color:#0f172a;margin-top:0}.converter-guide h3{font-size:1.1rem;color:#0f172a}.converter-guide p,.converter-guide li{line-height:1.75}@media(max-width:600px){.converter-workspace{padding:1rem .75rem}.converter-buttons button{max-width:100%}}
+</style>
+<div class="converter-workspace" >
+  <header class="converter-hero">
+    <div class="converter-badge">YAML CONVERTER</div>
+    <h1>YAML to JSON Converter</h1>
+    <p>Convert YAML configuration, settings, and structured data into formatted JSON. Upload a YAML file or paste its contents, check parsing errors, and download the JSON result.</p>
+    <p class="privacy-note">🔒 Your files are processed in your browser. DataFrog does not upload your content.</p>
+  </header>
+  <section class="converter-panel">
+    <div class="converter-fields">
+      <div><label for="fileInput">Choose a file (optional)</label><input id="fileInput" type="file" accept=".yaml,.yml,.txt,text/yaml,text/plain" style="max-width:100%;"></div>
+      <div><label for="indent">JSON indentation</label><select id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option></select></div>
+    </div>
+    <label for="input">Source input</label>
+    <textarea id="input" rows="11" spellcheck="false" placeholder="name: Amina\nactive: true\nprofile:\n  city: Lahore"></textarea>
+    <div class="converter-buttons">
+      <button id="convertBtn" class="primary" type="button">Convert to JSON</button>
+      <button id="sampleBtn" type="button">Load sample</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </div>
+    <p id="status" class="converter-status" role="status" aria-live="polite">Choose a file or paste your content, then select Convert to JSON.</p>
+    <div class="converter-output-head"><label for="output">Converted output / preview</label><div class="converter-buttons" style="margin:0"><button id="copyBtn" type="button">Copy output</button><button id="downloadBtn" type="button">Download result</button></div></div>
+    <textarea id="output" rows="12" readonly spellcheck="false" placeholder="Your converted result will appear here…"></textarea>
+  </section>
+  <section class="converter-guide">
+<h2>Convert YAML to JSON</h2>
+<p>YAML is often used for configuration files because people can read its indentation and labels without much visual clutter. JSON is common when structured data must be passed between applications, stored in a data file, or inspected with tools that expect braces, brackets, and quoted property names. This converter turns YAML data into formatted JSON so you can move the same information into a JSON-based workflow without rewriting every value by hand.</p>
+<h3>How to use the converter</h3>
+<ol><li>Paste your YAML into the source box, or select a local <code>.yaml</code> or <code>.yml</code> file.</li><li>Choose two-space or four-space indentation for the output. This changes how the JSON is laid out for reading; it does not change the underlying data.</li><li>Select <strong>Convert to JSON</strong>. Read the status message and inspect the result before copying it or downloading <code>converted.json</code>.</li></ol>
+<p>The editor accepts YAML text as well as a local text file. Loading a file fills the input area; it does not automatically convert it. If you change the source after a conversion, run the conversion again so the output reflects your latest edits. Use Clear when you want to remove both the input and previous result.</p>
+<h3>What is carried into JSON?</h3>
+<p>YAML mappings become JSON objects, and YAML sequences become JSON arrays. Nested mappings and lists remain nested, while strings, numbers, Boolean values, and null values are represented using JSON's corresponding value types where the parser can resolve them. The output is formatted with the indentation option you selected, making it easier to review and compare.</p>
+<p>Comments and YAML-specific presentation are not carried over as comments in JSON. JSON does not support comments, anchors as a separate visible feature, or every YAML-specific type in the same way. Treat the result as converted data, not a copy of the original source formatting. If your file relies on advanced YAML features, review the output and confirm that the receiving application interprets the resulting values as intended.</p>
+<h3>Common YAML errors</h3>
+<p>Indentation is significant in YAML. A child property that is indented incorrectly may be treated as a separate item or may cause a parsing error. Keep sibling properties aligned, use consistent spacing, and check that each list item begins at the correct level. Colons and special characters inside plain text can also be interpreted as YAML syntax; quote a value when its meaning is unclear. Make sure quotation marks are paired and that brackets are closed.</p>
+<p>If conversion fails, the status area displays the parser's error message when available. Use the reported line or position as a starting point, correct the source, and try again. Avoid fixing only the output: invalid source should be corrected so future conversions remain reproducible.</p>
+<h3>Review the result before using it</h3>
+<p>Dates and date-like strings deserve attention because YAML parsers may interpret some unquoted values as typed data rather than ordinary text. If another application expects a specific string format, quote date values in the YAML source and test the converted JSON. Also inspect multiline text, empty values, and numbers that look like identifiers. A postal code or account code may need to remain a string even if it contains only digits.</p>
+<p>Finally, check that the generated JSON represents the same hierarchy as the original YAML and that any required keys are present. The converter does not know the rules of your target application, so successful parsing is not proof that the destination will accept every field. This tool runs in your browser; your pasted text and selected file are processed locally rather than uploaded to DataFrog.</p>
+</section>
+</div>
+<script src="/assets/js/yaml-to-json.js" defer></script>

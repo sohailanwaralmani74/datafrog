@@ -1,0 +1,50 @@
+---
+layout: main
+title: "QR Code Scanner Online - Scan QR from Image or Camera | DataFrog"
+short_name: "QR Code Scanner"
+description: "Scan QR codes from an image or camera in your browser. Review decoded text or links before opening them."
+keywords: "qr code scanner, scan qr code from image, qr scanner online, scan qr code with camera"
+category: "Inspect"
+permalink: /inspect/qr-code-scanner
+---
+
+<style>
+.df-tool{max-width:1000px;margin:0 auto;padding:1.5rem 1rem;color:#172033}
+.df-tool *{box-sizing:border-box}
+.df-panel{border:1px solid #dbe3ec;border-radius:12px;padding:1.25rem;margin:1.25rem 0;background:#fff}
+.df-drop{border:2px dashed #a8b6c7;border-radius:12px;background:#f8fafc;min-height:170px;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;text-align:center;transition:background .15s,border-color .15s}
+.df-drop.df-over{border-color:#2563eb;background:#eff6ff}
+.df-upload-btn,.df-action{border:0;border-radius:8px;padding:.72rem 1.15rem;background:#2563eb;color:#fff;font-weight:650;cursor:pointer}
+.df-upload-btn:hover,.df-action:hover{background:#1d4ed8}
+.df-action:disabled{opacity:.55;cursor:not-allowed}
+.df-muted{color:#64748b;font-size:.92rem}
+.df-file{font-weight:600;overflow-wrap:anywhere}
+.df-actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.df-status{padding:.8rem 1rem;background:#f1f5f9;border-radius:8px;margin:1rem 0}
+.df-results{margin-top:1.25rem}
+.df-results[hidden],.df-action[hidden],.df-drop input[hidden]{display:none!important}
+.df-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.df-preview{display:block;max-width:100%;max-height:360px;margin:.5rem auto;object-fit:contain}
+.df-result-box{border:1px solid #dbe3ec;border-radius:10px;padding:1rem;min-width:0;overflow-wrap:anywhere}
+.df-tool textarea{width:100%;max-width:100%;padding:.8rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.df-tool input[type=number],.df-tool input[type=range]{max-width:100%}
+@media(max-width:600px){.df-tool{padding:1rem .75rem}.df-panel{padding:1rem}.df-drop{padding:1rem}}
+</style>
+<div class="df-tool">
+<h1>QR Code Scanner</h1>
+<p>Need to read a QR code from a screenshot, saved image, or something in front of your camera? Open the scanner, choose an image or use the camera option available on your device, then check the decoded text or link before opening it. Only scan codes you trust.</p>
+<section class="df-panel">
+<h2>Scan from an image</h2>
+<div id="qr-drop" class="df-drop" tabindex="0" role="button" aria-label="Upload or drop an image containing a QR code"><strong>Drop an image containing a QR code</strong><span class="df-muted">PNG, JPG, GIF, or WebP</span><button id="qr-upload" class="df-upload-btn" type="button">Upload image</button><input id="qr-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,.png,.jpg,.jpeg,.gif,.webp" hidden></div>
+<p id="qr-file-name" class="df-file df-muted" aria-live="polite">No image selected.</p>
+<img id="qr-preview" class="df-preview" alt="Selected image preview" hidden>
+<div class="df-actions"><button id="qr-scan" class="df-action" type="button" hidden disabled>Scan image</button></div>
+</section>
+<section class="df-panel">
+<h2>Scan with camera</h2><div class="df-actions"><button id="qr-start" class="df-action" type="button">Start camera</button><button id="qr-stop" class="df-action" type="button" disabled>Stop camera</button></div><video id="qr-video" playsinline muted style="display:block;width:100%;max-width:520px;max-height:360px;margin-top:1rem;background:#0f172a;border-radius:8px"></video>
+</section>
+<section id="qr-results" class="df-panel df-results" hidden><h2>Scan result</h2><textarea id="qr-result" rows="4" readonly placeholder="Decoded QR content appears here"></textarea><div class="df-actions"><button id="qr-copy" class="df-action" type="button">Copy result</button><a id="qr-open" class="df-action" hidden target="_blank" rel="noopener noreferrer">Open decoded link</a></div></section>
+<p id="qr-status" class="df-status" role="status" aria-live="polite">Upload an image or start the camera.</p><canvas id="qr-canvas" hidden></canvas>
+</div>
+<script src="/assets/js/qr-code-scanner.js" defer></script>
+

@@ -1,0 +1,87 @@
+---
+layout: main
+title: "Markdown Viewer Online - Open and Preview MD Files | DataFrog"
+short_name: "Markdown Viewer"
+description: "Open Markdown files, edit Markdown text, and preview headings, lists, links, and code locally in your browser."
+keywords: "markdown viewer, md viewer, markdown file viewer, open markdown file, markdown preview online"
+category: "Inspect"
+permalink: /inspect/markdown-viewer
+---
+
+<style>
+.df-tool{max-width:1000px;margin:0 auto;padding:1.5rem 1rem;color:#172033}
+.df-tool *{box-sizing:border-box}
+.df-panel{border:1px solid #dbe3ec;border-radius:12px;padding:1.25rem;margin:1.25rem 0;background:#fff}
+.df-drop{border:2px dashed #a8b6c7;border-radius:12px;background:#f8fafc;min-height:170px;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;text-align:center;transition:background .15s,border-color .15s}
+.df-drop.df-over{border-color:#2563eb;background:#eff6ff}
+.df-upload-btn,.df-action{border:0;border-radius:8px;padding:.72rem 1.15rem;background:#2563eb;color:#fff;font-weight:650;cursor:pointer}
+.df-upload-btn:hover,.df-action:hover{background:#1d4ed8}
+.df-action:disabled{opacity:.55;cursor:not-allowed}
+.df-muted{color:#64748b;font-size:.92rem}
+.df-file{font-weight:600;overflow-wrap:anywhere}
+.df-actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.df-status{padding:.8rem 1rem;background:#f1f5f9;border-radius:8px;margin:1rem 0}
+.df-results{margin-top:1.25rem}
+.df-results[hidden],.df-action[hidden],.df-drop input[hidden]{display:none!important}
+.df-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.md-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.md-workspace h3{margin-top:0}
+.md-editor,.md-preview-pane{min-width:0}
+.md-editor textarea{min-height:360px;resize:vertical}
+.md-preview-pane .df-result-box{min-height:360px;overflow-wrap:anywhere}
+@media(max-width:700px){.md-workspace{grid-template-columns:minmax(0,1fr)}.md-editor textarea,.md-preview-pane .df-result-box{min-height:240px}}
+.df-preview{display:block;max-width:100%;max-height:360px;margin:.5rem auto;object-fit:contain}
+.df-result-box{border:1px solid #dbe3ec;border-radius:10px;padding:1rem;min-width:0;overflow-wrap:anywhere}
+.df-tool textarea{width:100%;max-width:100%;padding:.8rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.df-tool input[type=number],.df-tool input[type=range]{max-width:100%}
+@media(max-width:600px){.df-tool{padding:1rem .75rem}.df-panel{padding:1rem}.df-drop{padding:1rem}}
+</style>
+<div class="df-tool">
+<h1>Markdown Viewer</h1>
+<p>Upload a Markdown file or drop it into the box. Choose <strong>Preview Markdown</strong> to see the rendered result below. Files stay in your browser.</p>
+<section class="df-panel">
+<div id="md-drop" class="df-drop" tabindex="0" role="button" aria-label="Upload or drop a Markdown file">
+<strong>Drop your Markdown file here</strong>
+<span class="df-muted">Supported files: .md, .markdown, .mdown, .txt</span>
+<button id="md-upload" class="df-upload-btn" type="button">Upload Markdown file</button>
+<input id="md-file" type="file" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" hidden>
+</div>
+<p id="md-file-name" class="df-file df-muted" aria-live="polite">No file selected.</p>
+<div class="df-actions"><button id="md-view" class="df-action" type="button" hidden disabled>Preview Markdown</button><button id="md-sample" class="df-action" type="button">Try sample</button></div>
+</section>
+<section id="md-results" class="df-panel df-results" hidden>
+<div class="md-workspace">
+<div class="md-editor"><h2>Markdown editor</h2>
+<textarea id="md-source" rows="18" spellcheck="false" aria-label="Markdown source" placeholder="Write or edit Markdown here…"></textarea></div>
+<div class="md-preview-pane"><h2>Live preview</h2>
+<div id="md-preview" class="df-result-box" aria-live="polite"></div></div>
+</div>
+<div class="df-actions"><button id="md-refresh" class="df-action" type="button">Update preview</button><button id="md-download" class="df-action" type="button">Download Markdown</button></div>
+</section>
+<p id="md-status" class="df-status" role="status" aria-live="polite">Upload a file or try the sample.</p>
+<section class="df-panel" aria-labelledby="md-guide-title">
+<h2 id="md-guide-title">Preview a Markdown file before you share it</h2>
+<p>Markdown is often used for README files, project notes, documentation, and simple guides. If you received an <code>.md</code> file and want to see how its headings, lists, links, and code blocks will read, load it here and preview the rendered result before sending it to someone else.</p>
+<h3>How to check your document</h3>
+<ol>
+<li>Upload a Markdown or supported text file, or choose <strong>Try sample</strong> to see an example.</li>
+<li>Select <strong>Preview Markdown</strong> to view the rendered content. The source text remains available below the preview.</li>
+<li>Edit the source if needed and select <strong>Update preview</strong>. Download the Markdown when you want to save the revised source.</li>
+</ol>
+<h3>What to check before publishing</h3>
+<p>Review heading levels, list nesting, links, and fenced code blocks. The preview supports common Markdown patterns, but it is not a full copy of every publishing platform's renderer. Tables, embedded media, custom extensions, and platform-specific syntax may not display the same way here.</p>
+<p>Links and code should be checked in the destination where the document will be published. Keep a copy of the original file if you are only inspecting it, and avoid placing private information in a document that will later be shared publicly.</p>
+</section>
+</div>
+<script>
+(function(){
+const file=document.getElementById('md-file'),drop=document.getElementById('md-drop'),upload=document.getElementById('md-upload'),fileName=document.getElementById('md-file-name'),view=document.getElementById('md-view'),results=document.getElementById('md-results'),source=document.getElementById('md-source'),preview=document.getElementById('md-preview'),status=document.getElementById('md-status');
+let chosenName='document.md';
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function inline(s){return escapeHtml(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}
+function render(){const lines=source.value.split(/\r?\n/);let html='',list='',code=false,codeLines=[];function close(){if(list){html+='</'+list+'>';list=''}}for(const line of lines){if(line.trim().startsWith('```')){close();if(code){html+='<pre><code>'+escapeHtml(codeLines.join('\n'))+'</code></pre>';codeLines=[];code=false}else code=true;continue}if(code){codeLines.push(line);continue}if(!line.trim()){close();continue}let m;if((m=line.match(/^(#{1,6})\s+(.+)$/))){close();let n=m[1].length;html+='<h'+n+'>'+inline(m[2])+'</h'+n+'>';continue}if(/^\s*[-*+]\s+/.test(line)){if(list!=='ul'){close();html+='<ul>';list='ul'}html+='<li>'+inline(line.replace(/^\s*[-*+]\s+/,''))+'</li>';continue}if(/^\s*\d+\.\s+/.test(line)){if(list!=='ol'){close();html+='<ol>';list='ol'}html+='<li>'+inline(line.replace(/^\s*\d+\.\s+/,''))+'</li>';continue}close();if(/^>\s?/.test(line))html+='<blockquote>'+inline(line.replace(/^>\s?/,''))+'</blockquote>';else html+='<p>'+inline(line)+'</p>'}close();if(code)html+='<pre><code>'+escapeHtml(codeLines.join('\n'))+'</code></pre>';preview.innerHTML=html||'<p>No preview content.</p>';results.hidden=false;status.textContent='Preview updated.'}
+function load(f){if(!f)return;if(!/\.(md|markdown|mdown|txt)$/i.test(f.name)){status.textContent='Choose a Markdown or text file.';return}chosenName=f.name;fileName.textContent='Selected: '+f.name+' ('+Math.ceil(f.size/1024)+' KB)';view.hidden=false;view.disabled=true;status.textContent='Reading file…';const reader=new FileReader();reader.onload=()=>{source.value=String(reader.result||'');view.disabled=false;status.textContent='File ready. Click Preview Markdown.'};reader.onerror=()=>status.textContent='Could not read this file. Try another one.';reader.readAsText(f)}
+upload.addEventListener('click',()=>file.click());drop.addEventListener('click',e=>{if(e.target!==upload)file.click()});drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});file.addEventListener('change',()=>load(file.files&&file.files[0]));['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('df-over')}));['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('df-over')}));drop.addEventListener('drop',e=>load(e.dataTransfer.files&&e.dataTransfer.files[0]));
+view.addEventListener('click',render);source.addEventListener('input',render);document.getElementById('md-refresh').addEventListener('click',render);document.getElementById('md-sample').addEventListener('click',()=>{chosenName='sample.md';fileName.textContent='Sample Markdown loaded';source.value='# Project notes\n\nA **Markdown** preview with *emphasis*.\n\n## Tasks\n- Review the document\n- Share the notes\n\n```js\nconst ready = true;\n```';view.hidden=false;view.disabled=false;render()});document.getElementById('md-download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([source.value],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=chosenName.replace(/\.[^.]+$/,'')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}); 
+})();
+</script>
