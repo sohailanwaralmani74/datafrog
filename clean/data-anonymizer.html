@@ -17,7 +17,7 @@ permalink: /clean/data-anonymizer
   "@type": "WebApplication",
   "name": "Data Anonymizer – DataFrog",
   "url": "https://datafrog.tools/clean/data-anonymizer",
-  "description": "Client-side Data Anonymizer tool for masking email addresses, phone numbers, names, and IP addresses locally in your browser with 100% data privacy.",
+  "description": "Browser-based tool for finding and transforming common personal-data patterns in files and text. Pattern matching may miss identifiers and does not certify anonymization or legal compliance.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript",
@@ -63,34 +63,34 @@ permalink: /clean/data-anonymizer
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is data anonymization meaning?",
+      "name": "Does this tool fully anonymize a dataset?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Data anonymization meaning refers to the process of scrubbing or modifying Personally Identifiable Information (PII) such that individual data subjects cannot be identified directly or indirectly."
+        "text": "This page is a pattern-based masking tool, not a full anonymization assessment. It does not understand every field's meaning or detect every type of personal information."
       }
     },
     {
       "@type": "Question",
-      "name": "How does GDPR anonymization differ from pseudonymization?",
+      "name": "Does masking data make it GDPR compliant?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "GDPR anonymization permanently alters data so that re-identification is impossible, placing anonymised data outside GDPR scope. Pseudonymization replaces identifiers with keys, maintaining a link that can be reversed with extra information."
+        "text": "In general, anonymization means changing data so individuals are no longer identifiable by reasonably likely means. Pseudonymization replaces or separates identifiers but may still allow a person to be identified using additional information. This tool does not assess whether either standard has been met."
       }
     },
     {
       "@type": "Question",
-      "name": "How does IP address anonymization work?",
+      "name": "Does masking an IP address make it anonymous?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Anonymizing an IP address involves zeroing or masking the final octets of IPv4 addresses (e.g. converting 192.168.1.45 to 192.168.1.0/24) or masking IPv6 network prefixes, preventing geographic tracking down to an individual device."
+        "text": "The tool masks part of recognised IP address patterns. For IPv4, it hides the last octet; for IPv6, it masks later address segments when the address matches the supported pattern. This reduces detail but does not guarantee that the remaining prefix cannot be linked to a network or person."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my dataset secure when using this Data Anonymizer tool?",
+      "name": "Is my file uploaded to a DataFrog processing server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100% secure. All PII detection, redaction, masking, and hashing algorithms run strictly inside your local browser memory. Zero raw data or anonymised data is ever transmitted to cloud servers."
+        "text": "The selected content is processed in your browser and is not uploaded to a DataFrog processing server. This does not guarantee that the output is anonymous or safe to share. Review the result carefully, and avoid using a shared device for sensitive data."
       }
     }
   ]
