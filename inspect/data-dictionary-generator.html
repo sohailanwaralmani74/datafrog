@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "Data Dictionary Generator - Auto Dataset Schema Docs"
+title: "Data Dictionary Generator - Profile Columns & Document Dataset Fields"
 short_name: "Data Dictionary Generator"
-description: "Generate data dictionaries from CSV & JSON files locally in browser. Document column data types, null counts, sample values, & schema summaries online."
+description: "Create a data dictionary from supported tabular files and structured data. Review column names, detected types, semantic hints, missing values, and exportable metadata."
 keywords: "data dictionary generator, metadata analyzer, metadata analysis, analyze metadata, metadata inspector, dataset metadata analyzer, data dictionary, dataset documentation, column documentation, metadata generator, metadata documentation, column metadata, schema documentation, data catalog, field documentation"
 category: "Inspect"
 permalink: /inspect/data-dictionary-generator
@@ -299,15 +299,15 @@ permalink: /inspect/data-dictionary-generator
   <div style="display:flex;flex-direction:column;gap:1rem;max-width:860px;">
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What is a data dictionary and how does this tool work as a metadata analyzer?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">A data dictionary is a metadata reference that details column names, data types, business meanings, nullability constraints, and value distributions for a dataset. This tool serves as a metadata analyzer by automatically inspecting schemas and profiling columns in your browser.</p>
+      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">A data dictionary explains the fields in a dataset. It can record column names, detected types, whether values are missing, and notes about what each field means. This generator profiles the data and suggests metadata; a person who understands the source system should confirm business definitions and rules.</p>
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">How does automatic data type and semantic type detection work?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">The generator analyzes row values alongside header names using regex pattern matching, statistical distributions, and heuristics to infer physical types (Integer, Decimal, Date, Email) and business semantic categories (Customer ID, Total, Postal Code).</p>
+      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">The generator checks column names and sample values to suggest physical types and possible semantic categories. These are pattern-based hints, not guaranteed definitions: a column called total, code, or date may have a different meaning in your system.</p>
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Is my dataset uploaded to any external server during metadata analysis?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">No. All profiling, metadata extraction, and documentation generation run 100% locally inside your web browser session.</p>
+      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">Dataset parsing, profiling, and report generation run in your browser. The page does not upload your dataset to a DataFrog analysis server; normal page resources may still load from the web.</p>
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What export formats are available for the data dictionary and metadata reports?</summary>
@@ -319,7 +319,7 @@ permalink: /inspect/data-dictionary-generator
 <section style="margin-top:2.5rem;background:#0f172a;color:#fff;border-radius:16px;padding:2.5rem;text-align:center;">
   <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem;">📖</span>
   <h2 style="font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.75rem;">Analyze Metadata &amp; Document Your Dataset Now</h2>
-  <p style="color:#94a3b8;font-size:1.05rem;max-width:600px;margin:0 auto 1.75rem;line-height:1.6;">Upload your data file and generate complete, exportable metadata analysis and data dictionary documentation in seconds — with total privacy.</p>
+  <p style="color:#94a3b8;font-size:1.05rem;max-width:600px;margin:0 auto 1.75rem;line-height:1.6;">Load a supported dataset to build a column register and export a metadata report. Review inferred types and labels before treating them as formal business definitions.</p>
   <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
     <a href="#drop-zone" style="padding:0.85rem 1.75rem;background:#16a34a;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;font-size:0.95rem;">📖 Start Data Dictionary &amp; Metadata Analyzer</a>
     <a href="/inspect/csv-viewer" style="padding:0.85rem 1.75rem;background:rgba(255,255,255,0.1);color:#fff;font-weight:600;border-radius:8px;text-decoration:none;font-size:0.95rem;border:1px solid rgba(255,255,255,0.2);">📊 CSV Viewer</a>
