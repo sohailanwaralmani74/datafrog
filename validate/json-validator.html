@@ -2,7 +2,7 @@
 layout: main
 title: "JSON Validator - Online Syntax Checker & Formatter"
 short_name: "JSON Validator"
-description: "Validate JSON syntax & schemas locally in browser. Verify JSON Schema specifications, detect errors, & format JSON documents with total browser privacy."
+description: "Check JSON syntax, find parsing errors, pretty-print or minify JSON, and download the formatted result. This tool checks JSON syntax, not JSON Schema rules."
 keywords: "JSON Validator, Validate JSON, JSON Checker, JSON Validation Tool, JSON Syntax Validator, JSON Validator Online"
 category: "Validate"
 permalink: /validate/json-validator
@@ -74,7 +74,7 @@ permalink: /validate/json-validator
       "name": "Is my JSON payload safe during validation?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100%. All validation, formatting, minification, and file exports happen completely inside your browser using client-side JavaScript. Zero data is sent to any server."
+        "text": "JSON parsing, formatting, and minification run in your browser. The selected content is not uploaded to a DataFrog validation server; the page may still load normal website resources."
       }
     },
     {
@@ -190,7 +190,7 @@ permalink: /validate/json-validator
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Format JSON with clean 2-space indentation or compress into minified production code.</p>
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 100% Client-Side Privacy</h3>
+      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 Browser-Based JSON Validation</h3>
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Validation runs in local browser RAM. Zero code or files are transmitted to servers.</p>
     </div>
   </div>
@@ -348,7 +348,7 @@ permalink: /validate/json-validator
       outputTitle.style.color = '#16a34a';
       outputTitle.textContent = '✅ Valid JSON Syntax';
       outputDesc.style.color = '#15803d';
-      outputDesc.textContent = 'No syntax errors or malformed structures detected. The JSON payload is 100% valid.';
+      outputDesc.textContent = 'No syntax errors or malformed structures detected. The content is valid JSON syntax.';
     } catch (err) {
       statusBadge.textContent = '❌ Invalid JSON';
       statusBadge.style.background = '#fef2f2';
