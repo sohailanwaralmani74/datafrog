@@ -2,7 +2,7 @@
 layout: main
 title: "Correlation Heatmap - Calculate Matrix & Charts | DataFrog"
 short_name: "Correlation Heatmap"
-description: "Create correlation heatmaps from CSV data locally in browser. Calculate Pearson correlation matrices & visualize variable relationships with total privacy."
+description: "Create a correlation heatmap from tabular data. Compare numeric columns using Pearson, Spearman, or Kendall methods and export the matrix or visualization."
 keywords: "correlation heatmap, correlation matrix, correlation matrix generator, correlation analysis, Pearson correlation, Spearman correlation, Kendall correlation, feature correlation, correlation coefficient, variable correlation, relationship between variables"
 category: "Visualize"
 permalink: /visualize/correlation-heatmap
@@ -53,7 +53,7 @@ permalink: /visualize/correlation-heatmap
       "name": "Is my dataset data uploaded to any server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All file parsing, statistical calculation, heatmap rendering, and file exports run 100% locally inside your web browser session using client-side JavaScript. Your data remains private."
+        "text": "File parsing, statistical calculations, heatmap rendering, and exports run in your browser. The selected dataset is not uploaded to a DataFrog analysis server; the page may still load normal website resources, including the spreadsheet library."
       }
     },
     {
@@ -79,7 +79,7 @@ permalink: /visualize/correlation-heatmap
     Correlation Heatmap &amp; Matrix Generator
   </h1>
   <p style="color:#475569;font-size:1.05rem;max-width:870px;line-height:1.6;margin-bottom:1.5rem;">
-    Upload or paste any structured dataset to automatically detect numeric variables, calculate Pearson, Spearman, or Kendall correlation matrices, and visualize associations with interactive heatmaps — 100% in-browser, completely private.
+    Upload or paste a dataset to detect numeric columns, calculate Pearson, Spearman, or Kendall correlation values, and view the results as a heatmap. Correlation shows how values move together; it does not prove that one variable causes another.
   </p>
 </div>
 
@@ -293,8 +293,8 @@ permalink: /visualize/correlation-heatmap
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
       <div style="font-size:1.75rem;margin-bottom:0.6rem;">🛡️</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">100% In-Browser Privacy</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Zero server uploads. All calculations run strictly inside your web browser session for complete data safety.</p>
+      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Browser-Based Processing</h3>
+      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Calculations run in your browser. The selected dataset is not uploaded to a DataFrog analysis server; the page may still load normal website resources.</p>
     </div>
   </div>
 </section>
@@ -308,7 +308,7 @@ permalink: /visualize/correlation-heatmap
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Is my dataset uploaded to any server?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">No. All file reading, statistical matrix generation, heatmap rendering, and file downloads execute 100% locally in your browser.</p>
+      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">File reading, correlation calculations, heatmap rendering, and downloads run in your browser. The selected dataset is not uploaded to a DataFrog analysis server.</p>
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Which correlation methods are supported?</summary>
