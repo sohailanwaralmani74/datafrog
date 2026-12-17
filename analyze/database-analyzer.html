@@ -670,6 +670,47 @@ author_id: gourav-mishra
 <details><summary style="font-weight:700;cursor:pointer;">Are inferred relationships actual foreign keys?</summary><p>No. Inferred relationships are possible links suggested by the analyzer. Only relationships declared in the database schema are actual foreign-key constraints.</p></details>
 <details><summary style="font-weight:700;cursor:pointer;">Does the analyzer change my database?</summary><p>No. It is a review tool. It displays findings and can export reports, but it does not apply schema changes to your source database.</p></details>
 </div></article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can it analyze a SQLite database file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can select a DB, SQLite, or SQLite3 file and inspect the schema and available table information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it read a SQL script?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upload a SQL file or paste SQL and DDL text. The analyzer identifies supported table definitions and schema details, but complex or dialect-specific statements may not be fully interpreted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are inferred relationships actual foreign keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Inferred relationships are possible links suggested by the analyzer. Only relationships declared in the database schema are actual foreign-key constraints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the analyzer change my database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a review tool. It displays findings and can export reports, but it does not apply schema changes to your source database."
+      }
+    }
+  ]
+}
+</script>
+
 JAVASCRIPT CORE ANALYSIS ENGINE & UI RENDERING
 ═══════════════════════════════════════════════════ -->
 <script>
