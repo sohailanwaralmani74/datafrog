@@ -29,50 +29,34 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is data deduplication and how does it work?",
+      "name": "Does the tool delete my original file?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Data deduplication is the process of identifying and removing redundant entries within a dataset while preserving a single representative record for each unique entity or business key. The tool groups matching records together based on chosen key columns and applies retention rules to keep the optimal record (e.g., the first occurrence, the last occurrence, or the most complete record) while removing the duplicates."
+        "text": "No. It creates a cleaned result in the page. Your original file is not changed."
       }
     },
     {
       "@type": "Question",
-      "name": "What retention strategies can I use when deduplicating?",
+      "name": "Can I find duplicates using only one column?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can select: 1) Keep First Occurrence (retains the earliest record in file order), 2) Keep Last Occurrence (retains the latest record in file order), or 3) Keep Most Complete Record (retains the row with the highest number of non-empty, populated fields)."
+        "text": "Yes. Select the column that should identify a matching record, such as an email address or account code. Review the groups because two different records can share the same value."
       }
     },
     {
       "@type": "Question",
-      "name": "Which file formats can I deduplicate?",
+      "name": "Can I export the cleaned data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool supports CSV, TSV, PSV (pipe-separated), semicolon-delimited, Excel workbooks (.xlsx and .xls), JSON arrays, JSON Lines (JSONL/NDJSON), XML with repeating elements, YAML sequences, and pasted clipboard tables. Format detection is fully automatic."
+        "text": "Yes. The tool can export deduplicated rows as CSV, Excel, or JSON and can create a report of the results."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my data sent to a server for processing?",
+      "name": "Does deduplication always mean removing a row?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All deduplication operations run locally inside your web browser using client-side JavaScript. Your file data never leaves your device or touches any server, ensuring complete privacy for sensitive customer, financial, or healthcare data."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I preview the duplicate groups before exporting?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The tool features a Grouped Duplicate Review section where you can visually inspect every cluster of duplicate records, see which row was marked for retention, and review the exact values of removed rows prior to exporting your clean dataset."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I deduplicate based on specific columns instead of whole rows?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. You can select specific key columns (such as email, ID, or phone number) to define what constitutes a duplicate. If no columns are selected, the tool compares all columns across the dataset."
+        "text": "No. A repeated row may be valid in some datasets. Check the records and your data rules before deciding which rows should be removed."
       }
     }
   ]
