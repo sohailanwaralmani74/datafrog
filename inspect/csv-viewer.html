@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "CSV Viewer - Open, Search & Inspect CSV Files Online"
+title: "CSV Viewer - Open, Search, Sort & Inspect CSV Files Online"
 short_name: "CSV Viewer"
-description: "View & explore CSV files locally in browser. Filter rows, sort columns, search records, & inspect large tabular datasets with total complete data privacy."
+description: "Open CSV, TSV, and text files as searchable tables in your browser. Sort columns, filter rows, inspect blank cells, and export the filtered data."
 keywords: "CSV Viewer, View CSV Online, CSV File Viewer, Open CSV File, CSV Table Viewer, CSV Reader, Online CSV Viewer, View CSV File, CSV Viewer Online"
 category: "Inspect"
 permalink: /inspect/csv-viewer
@@ -66,7 +66,7 @@ permalink: /inspect/csv-viewer
       "name": "Is my CSV file uploaded to any server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, 100% private. Your CSV file is read and rendered locally inside your browser using client-side JavaScript. No data is ever transmitted over the network."
+        "text": "The file is read in your browser for display and inspection. This page does not send the CSV to a DataFrog analysis server. Your browser may still make normal website requests, such as loading the page and its required resources."
       }
     },
     {
@@ -74,7 +74,7 @@ permalink: /inspect/csv-viewer
       "name": "Which delimiters are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool automatically detects comma (,), tab (\\t), semicolon (;), and pipe (|) delimiters."
+        "text": "The viewer can detect common comma, tab, semicolon, and pipe separators. If the columns do not line up, check the delimiter selector and confirm the file's header row."
       }
     },
     {
@@ -90,7 +90,7 @@ permalink: /inspect/csv-viewer
       "name": "How are quoted fields and empty cells handled?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The RFC 4180 parser accurately handles escaped quotes and highlights empty cells with distinct badges for fast data quality inspection."
+        "text": "The viewer handles quoted CSV fields, including escaped quote characters, and marks empty cells so you can spot blanks while reviewing the table."
       }
     }
   ]
