@@ -2,7 +2,7 @@
 layout: main
 title: "JSON Visualizer - Interactive Tree Diagram Builder"
 short_name: "JSON Visualizer"
-description: "Visualize JSON datasets locally in browser. Generate interactive node graphs, hierarchy maps, & data distribution charts with zero server data uploads."
+description: "Explore nested JSON as an expandable tree. Search keys, inspect value types, and copy the path to a selected node."
 keywords: "JSON Visualizer, Visualize JSON, JSON Tree Viewer, JSON Graph Viewer, JSON Structure Visualizer, JSON Hierarchy Viewer, JSON Diagram"
 category: "Visualize"
 permalink: /visualize/json-visualizer
@@ -74,7 +74,7 @@ permalink: /visualize/json-visualizer
       "name": "Is my JSON payload safe during visualization?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100% private. All JSON tree rendering, node search, path tracing, and SVG/PNG diagram exports execute locally inside your web browser RAM."
+        "text": "JSON parsing, tree display, search, and path copying run in your browser. The selected content is not uploaded to a DataFrog visualization server; the page may still load normal website resources."
       }
     },
     {
@@ -197,7 +197,7 @@ permalink: /visualize/json-visualizer
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Highlights keys or values dynamically as you type in the search bar.</p>
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 100% Client-Side Privacy</h3>
+      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 Browser-Based JSON Processing</h3>
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">All tree rendering happens in local browser memory. Zero JSON payloads are sent to servers.</p>
     </div>
   </div>
@@ -256,7 +256,7 @@ permalink: /visualize/json-visualizer
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
         <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Is my JSON payload safe during visualization?</summary>
         <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes, 100% private. All JSON tree rendering, node search, path tracing, and SVG/PNG diagram exports execute locally inside your web browser RAM.
+          JSON parsing, tree display, search, and path copying run in your browser. The selected content is not uploaded to a DataFrog visualization server; the page may still load normal website resources.
         </p>
       </details>
 
@@ -291,7 +291,7 @@ permalink: /visualize/json-visualizer
   const SAMPLE_JSON = {
     "project": "DataFrog Intelligence Workspace",
     "version": 2.4,
-    "privacy": "100% Browser Local",
+    "privacy": "Browser-Based Processing",
     "categories": [
       { "name": "Inspect", "toolsCount": 5 },
       { "name": "Analyze", "toolsCount": 5 },
