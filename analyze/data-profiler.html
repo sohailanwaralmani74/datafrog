@@ -2,7 +2,7 @@
 layout: main
 title: "Data Profiler - Automated Dataset Quality & Metrics"
 short_name: "Data Profiler"
-description: "Profile dataset metrics locally in browser. Calculate column statistics, data types, missing value percentages, & distribution metrics completely securely."
+description: "Profile CSV, Excel, JSON, and XML datasets in your browser. Review column types, missing values, repeated rows, and summary statistics."
 keywords: "data profiler, data profiling, dataset profiler, column profiling, data quality profiling, automated data profiling, missing value analysis, dataset statistics, data profiling tool, free data profiling"
 category: "Analyze"
 permalink: /analyze/data-profiler
@@ -43,54 +43,11 @@ author_id: gourav-mishra
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is data profiling and why is it important?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Data profiling is the process of examining a dataset to collect statistics and summary metadata about its structure, content, and quality. It helps analysts understand what's in a dataset before cleaning, transforming, or modeling it, revealing hidden issues like missing values, duplicates, mixed data types, and outliers."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which file formats does the Data Profiler support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The profiler supports CSV (with automatic delimiter detection), Excel workbooks (.xlsx, .xls), JSON arrays and objects, and XML files with tabular row structures. You can also paste raw CSV or JSON text directly."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my dataset uploaded to any server during profiling?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The entire data profiling process runs inside your browser's JavaScript engine. Your file is read into local browser memory and never transmitted to any external server, API, or cloud storage. Complete privacy is guaranteed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What column statistics does the profiler compute?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For every column the profiler computes: data type, null count and percentage, empty value count, distinct value count, duplicate count, minimum, maximum, mean, median, mode, standard deviation, string length stats, and the top most frequent values."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is a data quality score?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The data quality score is a percentage grade (0–100) that measures the overall health of your dataset based on completeness (missing values), consistency (duplicate records, mixed types), and validity (empty columns, outliers). A higher score indicates a cleaner, more reliable dataset."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I export the profiling results?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. You can download a full HTML report, export a machine-readable JSON report with all column statistics, or export a CSV file of column metrics for use in spreadsheets and notebooks."
-      }
-    }
+    {"@type":"Question","name":"Does the profiler change my original file?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the data and creates a profile. It does not edit or save changes to your original file."}},
+    {"@type":"Question","name":"Which worksheet is read from an Excel workbook?","acceptedAnswer":{"@type":"Answer","text":"The profiler reads the first worksheet in the workbook. If your data is on another sheet, move or copy it to the first worksheet before uploading."}},
+    {"@type":"Question","name":"Does a high quality score mean my data is correct?","acceptedAnswer":{"@type":"Answer","text":"No. The score checks selected patterns such as missing values, repeated rows, mixed types, and empty columns. It cannot verify facts or apply your business rules."}},
+    {"@type":"Question","name":"Can I download the profiling results?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can copy the summary or download an HTML report, a JSON report, or a CSV file with column statistics."}},
+    {"@type":"Question","name":"Are my files uploaded for profiling?","acceptedAnswer":{"@type":"Answer","text":"The page reads and profiles the selected file in your browser. It does not send the dataset contents to a DataFrog profiling server."}}
   ]
 }
 </script>
@@ -285,167 +242,52 @@ author_id: gourav-mishra
 <!-- ═══════════════════════════════════════════════════
      FEATURES SECTION
 ═══════════════════════════════════════════════════ -->
-<section style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid #e2e8f0;">
-  <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Data Profiler Features</h2>
-  <p style="color: #475569; font-size: 1rem; margin-bottom: 2rem; max-width: 800px; line-height: 1.6;">
-    A complete data profiling toolkit designed for analysts, engineers, and researchers who need to understand their datasets thoroughly before beginning any transformation, modeling, or reporting workflow.
-  </p>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📋</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Dataset Overview</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Instantly surfaces the dataset name, row and column counts, file size, detected format, delimiter, and encoding. Gives you a 30-second snapshot of what you are working with.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📊</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Column-Level Profiling</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Profiles every column independently: data type detection, null count, null percentage, distinct values, duplicates, minimum, maximum, mean, median, mode, and standard deviation.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🛡️</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Data Quality Scoring</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Produces a 0–100 quality score and health grade (A–F) based on completeness, duplicate record rates, empty column detection, and mixed type consistency across the dataset.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔍</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Missing Value Analysis</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Detects null, empty, and whitespace-only cells at both row and column level. Highlights columns with the highest missing value ratios so you can prioritize imputation or removal.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📑</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Duplicate Detection</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Identifies exact duplicate rows across the full dataset and reports the duplicate count and percentage, helping you remove redundant records before analysis or model training.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">💡</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Automated Insights</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Generates plain-language observations about the dataset's structural characteristics, potential problems, and suggested improvement steps without requiring any manual configuration.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📈</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Visual Charts</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Renders column completeness bar charts and data type distribution pie charts so you can visually scan your dataset's shape and identify imbalances faster than reading raw numbers.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📤</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Exportable Reports</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Download a styled HTML report for sharing with stakeholders, a machine-readable JSON report for pipeline automation, or a column statistics CSV for spreadsheet analysis.</p>
-    </div>
+<section style="padding:2.5rem 0;border-top:1px solid #e2e8f0;color:#334155;line-height:1.7;">
+  <h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">See what is inside a dataset</h2>
+  <p>Before you use a dataset in a report, import, or analysis, it helps to know how the data is arranged. The Data Profiler reviews supported CSV, Excel, JSON, and XML files and creates a summary of their rows, columns, values, and possible quality issues.</p>
+  <p>It can show which columns look numeric, date-based, or text-based, how many values are missing, and whether complete rows appear more than once. Use the profile to decide what needs a closer look before you continue working with the data.</p>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">How to profile a dataset</h3>
+  <ol style="padding-left:1.5rem;">
+    <li><strong>Choose a file.</strong> Add a CSV, TSV, Excel workbook, JSON, or XML file. You can also paste CSV or JSON text into the input box.</li>
+    <li><strong>Run the profile.</strong> Select Profile Dataset. You can also load the sample dataset to see how the report looks.</li>
+    <li><strong>Check the overview.</strong> Review the row count, column count, file size, missing values, duplicate rows, and quality score.</li>
+    <li><strong>Review each column.</strong> Look at the detected type, missing values, distinct values, common values, and numeric statistics.</li>
+    <li><strong>Read the findings.</strong> Check the data quality audit and automated insights. Compare important findings with the original file.</li>
+    <li><strong>Export the report.</strong> Copy the summary or download an HTML, JSON, or CSV report.</li>
+  </ol>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">What the profiler checks</h3>
+  <ul style="padding-left:1.5rem;">
+    <li><strong>Column type:</strong> labels each column as numeric, text, boolean, date, or mixed based on its values.</li>
+    <li><strong>Missing values:</strong> counts empty or blank values and shows their share of the column.</li>
+    <li><strong>Distinct values:</strong> counts different non-empty values. Text values are compared without regard to letter case for this count.</li>
+    <li><strong>Common values:</strong> lists up to five values that appear most often.</li>
+    <li><strong>Numeric summary:</strong> shows the minimum, maximum, mean, median, and standard deviation when numeric values are available.</li>
+    <li><strong>Text length:</strong> shows the average length of non-empty values in a column.</li>
+    <li><strong>Repeated rows:</strong> counts rows whose full set of fields matches a row seen earlier.</li>
+  </ul>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Understand the data quality score</h3>
+  <p>The score is a guide, not an official data-quality certification. It starts with the share of cells that are complete, then subtracts penalties for repeated rows, mixed-type columns, and columns that are entirely empty. The letter grade is based on the resulting score.</p>
+  <p>A high score does not prove that the data is accurate or suitable for every task. A file can have no blank cells and no repeated rows but still contain the wrong prices, dates, or customer details. Check the rules that matter to your own dataset.</p>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Supported file formats and important limits</h3>
+  <ul style="padding-left:1.5rem;">
+    <li><strong>CSV and TSV:</strong> the tool detects a separator from the first line. It supports comma, tab, semicolon, and pipe separators.</li>
+    <li><strong>Excel:</strong> .xlsx and .xls files are read from the first worksheet in the workbook.</li>
+    <li><strong>JSON:</strong> accepts an array of objects or a single object.</li>
+    <li><strong>XML:</strong> reads the root element's child elements as rows, using each child's direct child tags and attributes as fields.</li>
+  </ul>
+  <p>For CSV and TSV, the parser reads one line at a time. If your data contains quoted values with line breaks, complex nested structures, or an unusual file layout, inspect the results carefully. For XML and JSON, the shape of the source data affects how rows and columns are created.</p>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Use the profile as a starting point</h3>
+  <p>Missing values may be normal in optional fields. Repeated rows may be valid events. A mixed-type column may contain values that need separate handling, or it may reflect how the source system stores data. Review the original records before removing or changing anything.</p>
+  <p>The profiler reports patterns in the file. It does not clean the source dataset, apply your business rules, or guarantee that the data is ready for a database, report, or machine-learning task.</p>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Frequently asked questions</h3>
+  <div style="display:flex;flex-direction:column;gap:1rem;">
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does the profiler change my original file?</summary><p style="margin:.75rem 0 0;">No. It reads the data and creates a profile. It does not edit or save changes to your original file.</p></details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Which worksheet is read from an Excel workbook?</summary><p style="margin:.75rem 0 0;">The profiler reads the first worksheet in the workbook. If your data is on another sheet, move or copy it to the first worksheet before uploading.</p></details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does a high quality score mean my data is correct?</summary><p style="margin:.75rem 0 0;">No. The score checks selected patterns such as missing values, repeated rows, mixed types, and empty columns. It cannot verify facts or apply your business rules.</p></details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can I download the profiling results?</summary><p style="margin:.75rem 0 0;">Yes. You can copy the summary or download an HTML report, a JSON report, or a CSV file with column statistics.</p></details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Are my files uploaded for profiling?</summary><p style="margin:.75rem 0 0;">The page reads and profiles the selected file in your browser. It does not send the dataset contents to a DataFrog profiling server.</p></details>
   </div>
 </section>
-
-<!-- ═══════════════════════════════════════════════════
-     SUPPORTED FORMATS SECTION
-═══════════════════════════════════════════════════ -->
-<section style="margin-bottom: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
-  <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 1.25rem;">Supported Dataset Formats</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:0.85rem;">
-      <span style="font-size:1.75rem;">📄</span>
-      <div>
-        <strong style="font-size:0.95rem;color:#0f172a;display:block;margin-bottom:0.25rem;">CSV / TSV</strong>
-        <p style="color:#475569;font-size:0.825rem;line-height:1.5;margin:0;">Automatic delimiter detection (comma, tab, semicolon, pipe). Handles quoted fields, multi-line cells, and custom separators.</p>
-      </div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:0.85rem;">
-      <span style="font-size:1.75rem;">📗</span>
-      <div>
-        <strong style="font-size:0.95rem;color:#0f172a;display:block;margin-bottom:0.25rem;">Excel (.xlsx / .xls)</strong>
-        <p style="color:#475569;font-size:0.825rem;line-height:1.5;margin:0;">Reads the first worksheet from Excel workbooks using SheetJS. Automatically converts numeric and date cells to typed values for accurate profiling.</p>
-      </div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:0.85rem;">
-      <span style="font-size:1.75rem;">🔧</span>
-      <div>
-        <strong style="font-size:0.95rem;color:#0f172a;display:block;margin-bottom:0.25rem;">JSON</strong>
-        <p style="color:#475569;font-size:0.825rem;line-height:1.5;margin:0;">Profiles arrays of objects (rows × columns) and flat key-value objects. Flattens one level of nested objects for column extraction.</p>
-      </div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:0.85rem;">
-      <span style="font-size:1.75rem;">📜</span>
-      <div>
-        <strong style="font-size:0.95rem;color:#0f172a;display:block;margin-bottom:0.25rem;">XML</strong>
-        <p style="color:#475569;font-size:0.825rem;line-height:1.5;margin:0;">Parses tabular XML where repeating child elements represent rows. Extracts attributes and text nodes as columns for profiling.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════
-     HOW TO USE SECTION
-═══════════════════════════════════════════════════ -->
-<section style="margin-bottom:3rem;padding-top:2rem;border-top:1px solid #e2e8f0;"><h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Find data quality issues before they become import problems</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">A dataset can have thousands of rows and still contain missing values, inconsistent fields, or unexpected ranges. Profiling gives you a quick picture of the data before you clean it, combine it with another source, or use it for reporting.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Load the dataset</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Choose a supported file or paste data. Confirm the file is the correct export and that its rows and columns are interpreted as intended.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Review completeness</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Look for columns with missing values and decide whether those blanks are acceptable or block the task the dataset is meant to support.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Check value patterns</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Use unique counts and numeric summaries to spot unusual ranges, unexpected variety, or inconsistent values that deserve a closer look.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">4. Fix and profile again</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Correct problems in the source or an editor, then rerun the profile on the saved copy to see whether the intended issues have changed.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">A profile is a guide, not a verdict</h3><p style="color:#475569;line-height:1.7;">A high number of unique values can be normal for an identifier column. Missing values may be acceptable in optional fields. Outliers may be legitimate records rather than mistakes. Use the statistics to focus your review, then apply the rules that belong to your dataset and workflow.</p><p style="color:#475569;line-height:1.7;">Profiling also differs from deduplication and validation. Use a duplicate finder to identify repeated records, and a format-specific validator when you need to check structural rules. No single summary proves every row is accurate.</p></section>
-
-<!-- ═══════════════════════════════════════════════════
-     BENEFITS SECTION
-═══════════════════════════════════════════════════ -->
-<section style="margin-bottom: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
-  <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Why Data Profiling Matters</h2>
-  <p style="color: #475569; font-size: 1rem; margin-bottom: 1.75rem; max-width: 800px; line-height: 1.6;">
-    Before any analysis, machine learning pipeline, or reporting workflow begins, you need to understand what your data actually contains. Data profiling activities reveal the true characteristics of a dataset — often exposing quality issues invisible to a casual scroll of raw rows.
-  </p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#1d4ed8;font-size:0.9rem;">Schema Discovery</strong>
-      <p style="color:#1e40af;font-size:0.825rem;line-height:1.55;margin:0.4rem 0 0;">Reveals column names, inferred data types, and structural patterns in an unknown dataset without writing a single query or script.</p>
-    </div>
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#15803d;font-size:0.9rem;">Faster Data Cleaning</strong>
-      <p style="color:#166534;font-size:0.825rem;line-height:1.55;margin:0.4rem 0 0;">Knowing exact missing value ratios and duplicate counts before cleaning means you spend time fixing real problems instead of manually hunting for them.</p>
-    </div>
-    <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#c2410c;font-size:0.9rem;">Reliable Data Pipelines</strong>
-      <p style="color:#9a3412;font-size:0.825rem;line-height:1.55;margin:0.4rem 0 0;">Profiling datasets before ingestion into downstream systems prevents silent corruption from mistyped columns, unexpected nulls, or encoding issues.</p>
-    </div>
-    <div style="background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#7c3aed;font-size:0.9rem;">Model Readiness Assessment</strong>
-      <p style="color:#6d28d9;font-size:0.825rem;line-height:1.55;margin:0.4rem 0 0;">Verify that training datasets meet quality thresholds — adequate completeness, no extreme class imbalances, and numeric column distributions suitable for the selected algorithm.</p>
-    </div>
-    <div style="background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#854d0e;font-size:0.9rem;">Metadata Documentation</strong>
-      <p style="color:#713f12;font-size:0.825rem;line-height:1.55;margin:0.4rem 0 0;">Automatically generate metadata documentation for internal data dictionaries, governance registers, or team onboarding without manual column-by-column writeups.</p>
-    </div>
-    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#0f766e;font-size:0.9rem;">Privacy-First Analysis</strong>
-      <p style="color:#115e59;font-size:0.825rem;line-height:1.55;margin:0.4rem 0 0;">Sensitive datasets containing personal information can be profiled entirely in your browser without exposing the data to cloud services, third-party APIs, or logging systems.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════
-     FAQ SECTION
-═══════════════════════════════════════════════════ -->
-<section style="margin-bottom: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
-  <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem;">Frequently Asked Questions</h2>
-  <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 860px;">
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What is data profiling and why is it important?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">Data profiling is the systematic examination of a dataset to collect statistics and summary metadata about its structure, content, and quality. It is an essential first step in any data project because it reveals the actual state of your data — including hidden quality problems like missing values, inconsistent formatting, duplicate records, and unexpected data types — before they cause errors downstream. Profiling activities inform data cleaning strategies, schema design decisions, and analytical approach selection.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Which file formats does the profiler support?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">The Data Profiler supports CSV files (with automatic delimiter detection for comma, tab, semicolon, and pipe), Excel workbooks in .xlsx and .xls format, JSON arrays of objects, and XML files with repeating element structures. You can also paste raw CSV or JSON text directly into the input area for quick profiling without saving a file.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Is my data uploaded to any server?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">No. All profiling runs entirely inside your web browser using client-side JavaScript. Your file is loaded into local browser memory and never transmitted to any external server, cloud service, or analytics platform. This makes the tool safe for profiling datasets containing personally identifiable information, confidential business records, or regulated data.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What column statistics are generated?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">Each column receives a full statistical profile including: detected data type (numeric, text, boolean, date, mixed), total value count, null count, null percentage, empty value count, distinct value count, duplicate value count, minimum value, maximum value, mean, median, mode, standard deviation, and the top 5 most frequent values. String columns also receive average string length statistics.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">How is the quality score calculated?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">The quality score (0–100) combines three weighted metrics: completeness (penalizes missing and empty values), consistency (penalizes duplicate records and columns with mixed data types), and validity (penalizes entirely empty columns and outlier-heavy distributions). A grade of A (90–100), B (75–89), C (60–74), D (45–59), or F (below 45) is assigned based on the final score.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What export formats are available?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">You can download three types of reports: an HTML report with formatted tables and quality scores suitable for sharing with stakeholders, a JSON report containing the full machine-readable profile for use in automated pipelines, and a CSV export of per-column statistics for further analysis in spreadsheet applications or notebooks.</p>
-    </details>
-  </div>
-</section>
-
 
 <!-- ═══════════════════════════════════════════════════
      JAVASCRIPT — DATA PROFILING ENGINE
