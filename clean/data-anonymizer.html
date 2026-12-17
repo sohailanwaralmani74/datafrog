@@ -66,7 +66,7 @@ permalink: /clean/data-anonymizer
       "name": "Does this tool fully anonymize a dataset?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "This page is a pattern-based masking tool, not a full anonymization assessment. It does not understand every field's meaning or detect every type of personal information."
+        "text": "No. It uses pattern checks for selected common identifiers and may miss names, custom IDs, and indirect identifying details. Review the full dataset before sharing it."
       }
     },
     {
@@ -74,7 +74,7 @@ permalink: /clean/data-anonymizer
       "name": "Does masking data make it GDPR compliant?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In general, anonymization means changing data so individuals are no longer identifiable by reasonably likely means. Pseudonymization replaces or separates identifiers but may still allow a person to be identified using additional information. This tool does not assess whether either standard has been met."
+        "text": "No. Masking selected fields does not prove that a dataset meets GDPR or another legal standard. A full review of direct and indirect identifiers and the use context is still needed."
       }
     },
     {
@@ -82,7 +82,7 @@ permalink: /clean/data-anonymizer
       "name": "Does masking an IP address make it anonymous?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool masks part of recognised IP address patterns. For IPv4, it hides the last octet; for IPv6, it masks later address segments when the address matches the supported pattern. This reduces detail but does not guarantee that the remaining prefix cannot be linked to a network or person."
+        "text": "No. The tool masks parts of recognised IPv4 and IPv6 patterns, but the remaining prefix may still reveal network or location information."
       }
     },
     {
@@ -90,7 +90,7 @@ permalink: /clean/data-anonymizer
       "name": "Is my file uploaded to a DataFrog processing server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The selected content is processed in your browser and is not uploaded to a DataFrog processing server. This does not guarantee that the output is anonymous or safe to share. Review the result carefully, and avoid using a shared device for sensitive data."
+        "text": "The selected content is processed in your browser and is not uploaded to a DataFrog processing server. The page may still load normal website resources, including the spreadsheet library used for Excel files."
       }
     }
   ]
@@ -256,11 +256,11 @@ permalink: /clean/data-anonymizer
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Anonymizes CSV files, JSON payloads, server log files, SQL dumps, or unformatted text blocks.</p>
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🛡️ GDPR Anonymization Standards</h3>
+      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">⚠️ Compliance Is Not Certified</h3>
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Finds selected patterns and replaces them to help prepare a lower-risk copy. It does not certify GDPR, HIPAA, or SOC 2 compliance, and it does not guarantee that a dataset is anonymous.</p>
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">📡 Anonymous IP Address Masking</h3>
+      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">📡 Partial IP Address Masking</h3>
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Masks parts of recognised IPv4 and IPv6 addresses. The remaining network information may still identify a location, network, or device when combined with other data.</p>
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
@@ -273,7 +273,12 @@ permalink: /clean/data-anonymizer
 <!-- ═══════════════════════════════════════════════════
      HOW TO USE SECTION
 ═══════════════════════════════════════════════════ -->
-<section style="padding:3rem 0;border-top:1px solid #e2e8f0;"><div style="max-width:900px;margin:0 auto;"><h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Prepare a safer copy of data for testing or sharing</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">When a dataset is needed for a demo, support request, or test, sharing real names, email addresses, phone numbers, or account details may expose more information than the recipient needs. Use the anonymization options to create a reduced-risk copy, then inspect the output before sending it anywhere.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Start with the source</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Load the supported dataset and identify which columns may contain personal or identifying information.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Choose the right settings</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Choose the available fields and masking or replacement strategy that suits the purpose of the copy. Check whether indirect identifiers also need attention.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Review before sharing</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Generate the anonymized output and inspect representative rows to confirm that the values were transformed as expected before exporting.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Masking is not always full anonymization</h3><p style="color:#475569;line-height:1.7;">Replacing a name or email address does not guarantee that a person cannot be identified. Rare job titles, exact dates, addresses, account IDs, or combinations of fields may still point to an individual. Remove or generalise fields that are not needed for the task, and consider whether the transformed data could be linked with other information.</p><p style="color:#475569;line-height:1.7;">Keep the original data access-restricted and share only the minimum necessary output. Review the generated copy carefully, because automated rules may not recognise every custom identifier or sensitive field in your dataset.</p></div></section>
+<section style="padding:3rem 0;border-top:1px solid #e2e8f0;"><div style="max-width:900px;margin:0 auto;"><h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Prepare a safer copy of data for testing or sharing</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">When a dataset is needed for a demo, support request, or test, sharing real names, email addresses, phone numbers, or account details may expose more information than the recipient needs. Use the anonymization options to create a reduced-risk copy, then inspect the output before sending it anywhere.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Start with the source</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Load the supported dataset and identify which columns may contain personal or identifying information.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Choose the right settings</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Choose the available fields and masking or replacement strategy that suits the purpose of the copy. Check whether indirect identifiers also need attention.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Review before sharing</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Generate the anonymized output and inspect representative rows to confirm that the values were transformed as expected before exporting.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Masking is not always full anonymization</h3><p style="color:#475569;line-height:1.7;">Replacing a name or email address does not guarantee that a person cannot be identified. Rare job titles, exact dates, addresses, account IDs, or combinations of fields may still point to an individual. Remove or generalise fields that are not needed for the task, and consider whether the transformed data could be linked with other information.</p><p style="color:#475569;line-height:1.7;">Keep the original data access-restricted and share only the minimum necessary output. Review the generated copy carefully, because automated rules may not recognise every custom identifier or sensitive field in your dataset.</p>
+<h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">What the pattern checks can find</h3>
+<p style="color:#475569;line-height:1.7;">The tool looks for email addresses, common phone-number patterns, IPv4 and full-form IPv6 addresses, 13–16 digit payment-card patterns, and US Social Security number patterns. Its name check is limited to two capitalised words after labels such as User, Customer, or Contact. It does not scan every name or every possible format of personal information.</p>
+<p style="color:#475569;line-height:1.7;">The hash option uses a simple non-cryptographic hash, not encryption or a secure password hash. Do not use it to protect secrets or assume the result cannot be guessed. The synthetic option creates replacement values; it does not check whether those values are unique or valid in another system.</p>
+<p style="color:#475569;line-height:1.7;">When an Excel file is exported, the tool creates a new workbook from the transformed text. It does not preserve the original workbook's sheets, formulas, formatting, or other Excel features. Keep your original file and compare the exported data before using it.</p>
+</div></section>
 
 <!-- ═══════════════════════════════════════════════════
      TEXTUAL SEO EDUCATIONAL CONTENT
