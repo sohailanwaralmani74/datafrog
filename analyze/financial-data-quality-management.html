@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "Financial Data Quality Management - Privacy-First Assessment Tool"
+title: "Financial Data Quality Checker | DataFrog"
 short_name: "Financial Data Quality"
-description: "Assess financial data quality online with DataFrog. Perform completeness checks, balance reconciliation, debit-credit audit, & currency validations free."
+description: "Check financial datasets for missing values, balance differences, debit and credit issues, and currency inconsistencies before reporting."
 keywords: "financial data quality management, financial data quality, financial data quality assessment, financial data quality checks, financial data validation, financial data quality framework, financial data quality monitoring, financial data quality analysis, financial data quality issues, financial data quality rules, financial dataset quality, financial data integrity, financial data consistency, financial data completeness, financial data accuracy, financial data profiling, financial data validation tool, financial data quality tool, financial data quality management tool, financial data quality checks, data quality in financial services, financial data quality assessment tool, financial data quality report, financial data cleansing, financial data reconciliation, financial data anomaly detection"
 category: "Analyze"
 permalink: /analyze/financial-data-quality-management
@@ -569,56 +569,49 @@ author_id: gourav-mishra
   </div>
 
   <!-- Educational Guide & Technical SEO Sections -->
-  <div style="margin-top: 3.5rem; border-top: 2px solid #e2e8f0; padding-top: 2.5rem; color: #334155; line-height: 1.7;">
-    
-    <h2 style="font-size:1.5rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Review financial data before reconciliation or reporting</h2>
-    <p>When transaction records come from different exports or systems, small inconsistencies can make reconciliation harder: missing dates, repeated transaction IDs, debit and credit values that do not line up, or currency values that have been mixed together. Use this assessment to spot records and patterns that deserve review before relying on a report. Start by checking that the source columns have been mapped correctly, then investigate the findings against the original records and the rules used by your organisation. A flagged row is a reason to check the source, not automatic proof of fraud or an accounting error. Keep the original dataset, document any corrections, and confirm important totals with your trusted records before making reporting or operational decisions.</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-        <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-top: 0;">🎯 The 15 Data Quality Dimensions</h3>
-        <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 0;">
-          Evaluates completeness, accuracy, validity, consistency, uniqueness, timeliness, integrity, conformity, balance consistency, debit/credit math, currency mixing, transaction consistency, referential integrity, reconciliation, and statistical plausibility.
-        </p>
-      </div>
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-        <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-top: 0;">⚖️ Sequential Balance Reconciliation</h3>
-        <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 0;">
-          Automatically verifies mathematical balance movement across transactional sequences: <code>Previous Balance + Credits - Debits = Current Balance</code> within user-configurable rounding tolerance.
-        </p>
-      </div>
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem;">
-        <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-top: 0;">💱 Currency Integrity &amp; Mixing Alerts</h3>
-        <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 0;">
-          Identifies un-converted multi-currency aggregation risks (e.g. summing USD and EUR directly), non-standard ISO currency representations, and invalid monetary formats.
-        </p>
-      </div>
-    </div>
-
-    <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-top: 2rem; margin-bottom: 0.75rem;">
-      Frequently Asked Questions (FAQ)
-    </h2>
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem 1.15rem;">
-        <summary style="font-weight: 700; color: #0f172a; cursor: pointer;">Does this tool connect to my bank or financial APIs?</summary>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b;">No. This tool operates 100% locally in your browser. It does not connect to financial institutions, banking APIs, or payment gateways, ensuring complete privacy for sensitive corporate spreadsheets.</p>
-      </details>
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem 1.15rem;">
-        <summary style="font-weight: 700; color: #0f172a; cursor: pointer;">What file formats are supported?</summary>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b;">You can load CSV, XLSX, XLS, JSON, XML, TSV, or paste raw tabular text directly. The engine automatically parses structure and identifies financial column roles.</p>
-      </details>
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem 1.15rem;">
-        <summary style="font-weight: 700; color: #0f172a; cursor: pointer;">How are statistical outliers detected?</summary>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748b;">Numeric monetary fields are evaluated using standard Z-score and Interquartile Range (IQR) thresholds. Outliers are explicitly flagged as statistical observations for manual review, never as fraud or errors.</p>
-      </details>
-    </div>
-
-  </div>
-
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     TOOL JAVASCRIPT ENGINE
+  <div style="margin-top:3.5rem;border-top:2px solid #e2e8f0;padding-top:2.5rem;color:#334155;line-height:1.7;">
+<h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;">Review financial data before reconciliation or reporting</h2>
+<p>Financial records often come from different systems and exports. A missing value, repeated transaction ID, inconsistent currency, or balance that does not add up can affect a report. This tool checks selected data-quality rules and helps you find records that need review.</p>
+<h3>How to run a financial data quality check</h3>
+<ol style="padding-left:1.5rem;">
+<li>Upload a supported financial dataset in CSV, TSV, Excel, JSON, or XML format.</li>
+<li>Check that the tool has read the correct columns for dates, debit amounts, credit amounts, balances, identifiers, and currency where those fields are present.</li>
+<li>Review the configured rules and tolerance values. Adjust them to match the requirements of your source data.</li>
+<li>Run the assessment and review the issues by severity and data-quality dimension.</li>
+<li>Open the column profile and executive report to understand the findings. Export the report when you need to share or archive it.</li>
+</ol>
+<h3>What the assessment is designed to check</h3>
+<ul style="padding-left:1.5rem;">
+<li><strong>Completeness:</strong> checks for missing or empty values in the fields being assessed.</li>
+<li><strong>Consistency:</strong> looks for values or formats that do not follow the selected checks.</li>
+<li><strong>Debit and credit totals:</strong> compares debit and credit amounts when the relevant columns are mapped.</li>
+<li><strong>Balance consistency:</strong> checks balance relationships using the configured tolerance.</li>
+<li><strong>Currency integrity:</strong> flags possible currency mixing or inconsistent currency values.</li>
+<li><strong>Column profile:</strong> summarizes values, missing entries, and quality scores for each column.</li>
+</ul>
+<h3>Balance reconciliation depends on correct column mapping</h3>
+<p>A balance check is only useful when the opening balance, transaction amounts, and running balance are mapped correctly and use a consistent sign convention. Some exports record withdrawals as negative values; others use separate debit and credit columns. Confirm the layout and tolerance before treating a finding as an error.</p>
+<h3>Use tolerances that fit your data</h3>
+<p>Rounding, currency precision, and source-system rules can create small differences. The tolerance setting controls how much difference a check allows. A tolerance that is too strict may create warnings for harmless rounding; one that is too wide may hide a real mismatch. Use a value that matches the accounting rules for the dataset.</p>
+<h3>Review findings before taking action</h3>
+<ul style="padding-left:1.5rem;">
+<li>Check the original transaction or ledger entry for every important warning.</li>
+<li>Confirm that all amounts use the same currency before comparing totals.</li>
+<li>Do not treat a possible outlier or repeated identifier as proof of fraud or an incorrect transaction.</li>
+<li>Keep the source file and record any corrections in your normal finance process.</li>
+<li>Use the report as a review aid, not as a replacement for accounting controls or an independent audit.</li>
+</ul>
+<h3>Supported file types</h3>
+<p>The main dataset upload accepts CSV, XLSX, XLS, JSON, XML, TSV, and TXT. A separate master-file input accepts CSV, XLSX, XLS, and JSON for comparison workflows. File layouts vary, so check the detected columns and the preview before running the assessment.</p>
+<h3>Frequently asked questions</h3>
+<div style="display:flex;flex-direction:column;gap:1rem;">
+<details><summary style="font-weight:700;cursor:pointer;">Does the tool reconcile every type of financial statement?</summary><p>No. It checks the fields and rules it can identify in the uploaded dataset. Different statement layouts may need manual column mapping, and some accounting rules are outside the tool's checks.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Why does a balance check show a difference?</summary><p>The opening balance, debit and credit columns, running balance, sign convention, or tolerance may not match the source file's format. Check the column mapping and compare the flagged entries with the original records.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Can I change the validation tolerance?</summary><p>Yes. The rules panel includes configurable tolerance settings. Choose values that reflect the precision and rules used by your financial data source.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Does a warning mean a transaction is fraudulent?</summary><p>No. A warning only points to a pattern that needs review. It does not establish intent, fraud, or an accounting error.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Can I export the assessment?</summary><p>Yes. You can export the assessment report in the available report formats, including a structured JSON report.</p></details>
+</div></div>
+TOOL JAVASCRIPT ENGINE
 ═══════════════════════════════════════════════════ -->
 <script>
 let currentDataset = null;
