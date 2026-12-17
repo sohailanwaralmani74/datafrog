@@ -2,7 +2,7 @@
 layout: main
 title: "XML to CSV Converter | DataFrog"
 short_name: "XML to CSV"
-description: "Flattens hierarchical XML records and tag attributes into tabular delimiter-separated CSV files with configurable delimiters, quotation modes, and column mapping."
+description: "Convert XML records into a CSV table. Choose a separator, include record attributes, and copy or download the result in your browser."
 keywords: "xml to csv, flatten xml, xml delimiter separated, xml table export, rfc4180 csv"
 category: "XML"
 permalink: /xml-to-csv
@@ -145,43 +145,94 @@ permalink: /xml-to-csv
     </div>
   </div>
 
-  <!-- Tool Definition & Technical Reference -->
-  <article style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 2.5rem 2rem; line-height: 1.7; color: #334155; margin-top: 2.5rem;">
-<h2 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Get XML records into a spreadsheet-friendly CSV</h2>
-<p>If an application gave you an XML export but you need rows and columns, start by loading the file above. Review or edit the XML text, convert it, and copy or download the CSV output for a spreadsheet or another data tool. This is most useful when the XML contains a repeated set of records with similar fields.</p>
-<h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">Good reasons to convert XML to CSV</h3>
-<ul style="padding-left:1.5rem;">
-<li><strong>Open exported records in a spreadsheet:</strong> turn repeated items, contacts, products, or transactions into a table you can sort and review.</li>
-<li><strong>Share data with a tool that accepts CSV:</strong> create a simpler interchange file when the receiving application does not accept XML.</li>
-<li><strong>Check a feed or report:</strong> put similar values into columns so missing fields and unexpected values are easier to spot.</li>
-<li><strong>Prepare a one-time data import:</strong> create a CSV draft, then confirm the receiving system's required column names and format.</li>
-</ul>
-<h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">Convert the file in a few steps</h3>
-<ol style="padding-left:1.5rem;">
-<li>Select an XML file or use the sample to see how the output is arranged.</li>
-<li>Review the XML input and correct any malformed tags or unescaped characters shown by the parser.</li>
-<li>Run the conversion and inspect the resulting rows and columns before downloading.</li>
-<li>Open the CSV in your spreadsheet application and check the delimiter, headers, and a few records.</li>
-</ol>
-<h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">XML is hierarchical; CSV is a table</h3>
-<p>XML can contain nested elements, attributes, and repeating groups. CSV has a flat row-and-column structure. That means a conversion cannot preserve every relationship in the same way as the original XML. A file with repeated records is usually a better fit than a document whose main purpose is to represent deeply nested relationships.</p>
-<p>Before converting a complex file, decide which element represents one row and which values you need as columns. If the XML contains a customer with several orders, for example, you may need one row per order and repeated customer details, or separate files for customers and orders. Review the output rather than assuming the hierarchy has been preserved.</p>
-<h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">Avoid common CSV surprises</h3>
-<ul style="padding-left:1.5rem;">
-<li><strong>Commas, quotes, and line breaks:</strong> these can occur inside values. Check that the output quotes and escapes such values so they remain in the correct cell.</li>
-<li><strong>Missing fields:</strong> XML records may not all contain the same tags. Review rows with blanks before importing them elsewhere.</li>
-<li><strong>Repeated child elements:</strong> multiple values inside one record may not fit neatly into a single cell. Confirm how those records appear in the result.</li>
-<li><strong>Leading zeroes and long numbers:</strong> spreadsheet software may reinterpret CSV values. Import the file as text when exact identifiers matter.</li>
-<li><strong>Namespaced or specialized XML:</strong> inspect representative records, especially if the source is a standards-based feed or export.</li>
-</ul>
-<h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">Frequently asked questions</h3>
-<div style="display:flex;flex-direction:column;gap:1rem;">
-<details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can I open the CSV in Excel?</summary><p style="color:#64748b;font-size:.9rem;margin-top:.75rem;margin-bottom:0;">Yes. Download the CSV and open or import it in Excel or another spreadsheet app. Check column types during import if identifiers or dates must retain their original text.</p></details>
-<details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Will every XML structure convert cleanly to a table?</summary><p style="color:#64748b;font-size:.9rem;margin-top:.75rem;margin-bottom:0;">No. CSV is flat, so deeply nested or irregular XML needs review. Confirm that the chosen rows and columns preserve the fields your next workflow requires.</p></details>
-<details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Are my XML files uploaded?</summary><p style="color:#64748b;font-size:.9rem;margin-top:.75rem;margin-bottom:0;">The conversion runs in your browser. Your selected file is read locally by the page rather than sent to a conversion server.</p></details>
-</div>
-</article>
+  <!-- Helpful guide -->
+  <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:2.25rem 2rem;line-height:1.7;color:#334155;margin-top:2.5rem;">
+    <h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;margin:0 0 .75rem;">Convert XML data into a CSV table</h2>
+    <p>XML stores information in tags. CSV stores information in rows and columns. This tool helps you turn a set of XML records into a CSV file that you can open in Excel, Google Sheets, or another app that reads CSV files.</p>
+    <p>For example, an XML file with customer records can become a table with columns for each customer's name, email address, and country. You can then sort the rows, check values, or share the data with another tool.</p>
 
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">How to use the XML to CSV converter</h3>
+    <ol style="padding-left:1.5rem;">
+      <li><strong>Add your XML file.</strong> Drag it into the file area or choose it from your device. You can also load the sample file to try the tool.</li>
+      <li><strong>Check the XML text.</strong> The text appears in an editor. You can review it or make changes before converting.</li>
+      <li><strong>Choose your settings.</strong> Pick a separator, choose how values should be placed in quotes, and decide whether to include XML attributes.</li>
+      <li><strong>Select Convert to CSV.</strong> The tool checks the XML and builds a table from the records it finds.</li>
+      <li><strong>Review and save the result.</strong> Check the rows and columns. Then copy the CSV text or download it as a .csv file.</li>
+    </ol>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">Choose the right CSV settings</h3>
+    <p>The settings help you prepare a CSV file for the app that will use it.</p>
+    <ul style="padding-left:1.5rem;">
+      <li><strong>Comma:</strong> A common choice for CSV files. Each column is separated by a comma.</li>
+      <li><strong>Semicolon:</strong> Use this when the app that will open the file expects semicolons between columns.</li>
+      <li><strong>Tab:</strong> Separates columns with tab characters. Some apps use this format for text tables.</li>
+      <li><strong>Pipe:</strong> Uses the vertical bar character (<code>|</code>) between columns.</li>
+      <li><strong>Quotes as needed:</strong> Adds quotes when a value contains the chosen separator, a quote mark, or a line break.</li>
+      <li><strong>Always quote:</strong> Places every value inside quote marks.</li>
+      <li><strong>Never quote:</strong> Leaves values unquoted and replaces line breaks inside values with spaces. Use this only when your data does not need quote handling.</li>
+      <li><strong>Include attributes:</strong> Adds attributes from each record as columns. Clear this option if you do not need those values.</li>
+    </ul>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">Example: XML records and CSV rows</h3>
+    <p>Here is a small XML example with two customer records:</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;color:#0f172a;font-size:.88rem;"><code>&lt;customers&gt;
+  &lt;customer id="101"&gt;
+    &lt;name&gt;Amina Khan&lt;/name&gt;
+    &lt;city&gt;Lahore&lt;/city&gt;
+  &lt;/customer&gt;
+  &lt;customer id="102"&gt;
+    &lt;name&gt;Bilal Ahmed&lt;/name&gt;
+    &lt;city&gt;Karachi&lt;/city&gt;
+  &lt;/customer&gt;
+&lt;/customers&gt;</code></pre>
+    <p>With attributes included and a comma separator, the result is similar to this:</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;color:#0f172a;font-size:.88rem;"><code>id,name,city
+101,Amina Khan,Lahore
+102,Bilal Ahmed,Karachi</code></pre>
+    <p>The first row contains the column names. Each row after it contains one customer record.</p>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">What happens to nested XML data?</h3>
+    <p>XML can place tags inside other tags. CSV cannot keep that tree structure. This converter makes a flat table from the record elements it finds. It reads each record's direct child elements and uses their text as cell values. If a child contains more tags, their text is joined into that cell. The converter does not create extra CSV files or separate tables for nested lists.</p>
+    <p>Because of this, simple lists of similar records are the best fit. If your XML has many levels, repeated child tags, or several different types of records, check the output closely. Some details and relationships may not fit into a single flat table.</p>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">Check the CSV before you use it</h3>
+    <ul style="padding-left:1.5rem;">
+      <li><strong>Look for blank cells.</strong> A record may not have every tag found in other records.</li>
+      <li><strong>Check repeated tags.</strong> If a record has the same child tag more than once, the output may not keep each value as a separate column.</li>
+      <li><strong>Check long numbers and codes.</strong> Spreadsheet apps may change long numbers or remove leading zeroes. Import these values as text when they must stay exact.</li>
+      <li><strong>Check dates.</strong> A spreadsheet may display a date in a different format from the original XML.</li>
+      <li><strong>Use the right separator.</strong> If all values appear in one column, import the file again and choose the separator you selected here.</li>
+    </ul>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">Common XML conversion problems</h3>
+    <p><strong>The XML could not be read.</strong> Check that every opening tag has a matching closing tag, text special characters are written correctly, and the document has one root element.</p>
+    <p><strong>No records were found.</strong> The tool needs elements it can use as records. A single value or an XML layout that does not contain a clear set of records may not produce a useful table.</p>
+    <p><strong>Some values look joined together.</strong> This can happen when a record contains nested tags. The converter reads the text inside those tags as one value, rather than building a new table for each nested group.</p>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:1.5rem 0 .5rem;">Frequently asked questions</h3>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can I open the CSV file in Excel?</summary>
+        <p style="margin:.75rem 0 0;">Yes. Download the CSV file and open it in Excel or another spreadsheet app. If the columns do not split correctly, use the app's import option and select the same separator you chose in the converter.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does the converter include XML attributes?</summary>
+        <p style="margin:.75rem 0 0;">Yes. The Include Attributes option is selected by default. Keep it selected to add record attributes, such as an ID, to the CSV columns. Clear it to leave those attributes out.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can it convert every XML file?</summary>
+        <p style="margin:.75rem 0 0;">It can read well-formed XML, but not every XML layout makes a useful table. It works best with repeated records that share similar fields. Review the result when the file has deep nesting or repeated child tags.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Are my XML files sent to a server?</summary>
+        <p style="margin:.75rem 0 0;">No. The page reads and converts the file in your browser. The XML content is not sent to a DataFrog conversion server.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can I copy the result instead of downloading it?</summary>
+        <p style="margin:.75rem 0 0;">Yes. Select Copy CSV to copy the generated text. You can paste it into a text editor, spreadsheet, or another app that accepts CSV.</p>
+      </details>
+    </div>
+  </article>
 </div>
 
 <script>
