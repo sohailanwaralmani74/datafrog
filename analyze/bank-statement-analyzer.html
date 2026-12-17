@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "Bank Statement Analyzer - Free Financial Analysis Tool"
+title: "Bank Statement Analyzer | DataFrog"
 short_name: "Bank Statement Analyzer"
-description: "Parse & analyze bank statement CSV/Excel files locally in browser. Generate spending summaries, categorize transactions, & track cash flow with privacy."
+description: "Review bank statement transactions in your browser. Categorize entries, check income and expenses, and export a summary as CSV, Excel, or JSON."
 keywords: "bank statement analyzer, analyze bank statement, bank statement analysis, bank transaction analysis, spending analysis, expense analysis, income analysis, financial analysis, cash flow analysis, recurring payments, transaction categorization"
 category: "Analyze"
 permalink: /analyze/bank-statement-analyzer
@@ -30,50 +30,42 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is a bank statement analyzer and how does it work?",
+      "name": "Does this tool connect to my bank account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A bank statement analyzer is a tool that processes transaction files exported from banking accounts to automatically summarize deposits, withdrawals, cash flow, spending patterns, and recurring bills. It parses raw transaction rows, auto-categorizes expenses, and calculates metrics such as net savings, top expense categories, and income stability."
+        "text": "No. You choose a statement file or paste transaction data. The tool does not sign in to your bank or retrieve live account information."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my financial data uploaded or stored anywhere?",
+      "name": "Are my statement files uploaded?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All statement parsing, transaction categorization, metric calculations, and chart visualizations run 100% locally inside your web browser. Your financial information is never uploaded to any cloud server, third-party API, or external database."
+        "text": "The page reads and analyzes the selected file in your browser. It does not send the transaction contents to a DataFrog conversion server."
       }
     },
     {
       "@type": "Question",
-      "name": "Which file formats can I upload for analysis?",
+      "name": "Why are my transactions in the wrong category?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool supports financial exports including OFX, QFX, QIF, CSV, TSV, Excel (.xlsx and .xls), OpenDocument Spreadsheets (.ods), JSON arrays, XML, and pasted text tables."
+        "text": "Categories are suggested by matching words in the description. A merchant name may not match the built-in rules, so choose the correct category from the transaction table."
       }
     },
     {
       "@type": "Question",
-      "name": "How does automatic transaction categorization work?",
+      "name": "Does a recurring flag mean I have a subscription?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The analyzer uses a smart rule engine to match transaction descriptions and payees against financial patterns such as Salary, Groceries, Utilities, Rent, Restaurants, Subscriptions, Insurance, Transfers, and ATM Withdrawals. You can also manually adjust any category directly in the interactive transaction table."
+        "text": "No. It means the same description and amount appear more than once. The tool does not check whether the payments follow a monthly or other regular schedule."
       }
     },
     {
       "@type": "Question",
-      "name": "How are recurring payments and subscriptions detected?",
+      "name": "Can I export the analyzed transactions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool analyzes transaction descriptions, payees, and amounts over time to flag repeated charges such as streaming subscriptions, utility bills, rent payments, insurance premiums, and regular salary deposits."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What reports and export options are available?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can export categorized transaction lists to CSV, Excel (.xlsx), or JSON format, copy a summary digest to your clipboard, or download a formatted HTML Financial Health Report."
+        "text": "Yes. You can export the categorized transaction list as CSV, Excel, or JSON, copy a short summary, or download an HTML report."
       }
     }
   ]
@@ -91,7 +83,7 @@ author_id: gourav-mishra
     Bank Statement Analyzer – Private Financial Analysis
   </h1>
   <p style="color:#475569;font-size:1.05rem;max-width:870px;line-height:1.6;margin-bottom:1.5rem;">
-    Upload or paste any bank statement or transaction file for instant automatic categorization, income vs. expense tracking, cash flow trends, recurring payment detection, and financial health scoring. 100% private — all processing runs locally inside your browser.
+    Upload a supported statement or paste transaction rows to review deposits, expenses, cash flow, and suggested categories. Processing takes place in your browser, and you can export the results for your records.
   </p>
 </div>
 
@@ -101,7 +93,7 @@ author_id: gourav-mishra
 <div id="drop-zone" style="margin-bottom:1.75rem;border:2px dashed #cbd5e1;border-radius:14px;background:#fff;padding:1.75rem;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.02);">
   <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem;">🏦</span>
   <span style="font-weight:800;color:#0f172a;font-size:1.15rem;display:block;margin-bottom:0.25rem;">Drag &amp; Drop bank statement or transaction file here</span>
-  <span style="color:#64748b;font-size:0.9rem;display:block;margin-bottom:1.25rem;">CSV, Excel (.xlsx/.xls), OFX, QFX, QIF, TSV, JSON, XML — or paste transactions below</span>
+  <span style="color:#64748b;font-size:0.9rem;display:block;margin-bottom:1.25rem;">CSV, TSV, Excel, ODS, OFX, QFX, QIF, JSON — or paste transactions below</span>
   <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;" onclick="event.stopPropagation();">
     <label style="padding:0.6rem 1.25rem;background:#0f172a;color:#fff;border-radius:8px;font-weight:600;cursor:pointer;font-size:0.875rem;display:inline-flex;align-items:center;gap:0.4rem;">
       📁 Browse File
@@ -280,144 +272,101 @@ author_id: gourav-mishra
      INFORMATIONAL CONTENT SECTIONS
 ═══════════════════════════════════════════════════ -->
 <section style="margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin-bottom:0.75rem;">What is a Bank Statement Analyzer?</h2>
-  <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;margin-bottom:1rem;">
-    A bank statement analyzer is a financial processing tool that examines bank account exports, transaction logs, and financial statements to automatically extract structured metrics, categorize spending, track income streams, and calculate cash flow health.
-  </p>
-  <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;margin-bottom:1rem;">
-    Instead of manually scrolling through hundreds of transaction lines or building custom formulas in spreadsheets, an automated analyzer groups transactions into recognizable spending buckets — such as groceries, rent, utilities, insurance, and subscriptions. It highlights recurring payments, surfaces potential duplicate charges, and computes overall financial health scores.
-  </p>
-  <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;">
-    By performing all processing completely in the browser, you gain total clarity over your financial data without sharing private account details or credentials with third-party servers.
-  </p>
-</section>
+  <article style="margin-top:2.5rem;color:#334155;line-height:1.7;">
+  <section>
+    <h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">Understand your bank statement with a transaction summary</h2>
+    <p>A bank statement can contain many rows of deposits, payments, transfers, and fees. This analyzer turns supported transaction files into a list you can search, sort through, and review. It also adds spending categories and calculates a few totals to help you understand the activity in the file.</p>
+    <p>Use it to get a quick view of money coming in and going out, find transactions with matching descriptions and amounts, and prepare a copy of the data for your own records. It does not connect to your bank or check whether a payment is correct.</p>
+  </section>
 
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Why Analyze Bank Statements?</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#1d4ed8;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Identify Hidden Subscriptions</strong>
-      <p style="color:#1e40af;font-size:0.825rem;line-height:1.55;margin:0;">Spot forgotten recurring charges, streaming services, and automatic membership renewals that quietly drain monthly cash flow.</p>
-    </div>
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#15803d;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Monitor Net Cash Flow</strong>
-      <p style="color:#166534;font-size:0.825rem;line-height:1.55;margin:0;">Track deposit velocity against total withdrawals to maintain positive net cash flow and prevent unintended overdrafts.</p>
-    </div>
-    <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#c2410c;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Audit Expense Categories</strong>
-      <p style="color:#9a3412;font-size:0.825rem;line-height:1.55;margin:0;">Categorize spending into essential vs non-essential categories to uncover major cost reduction opportunities.</p>
-    </div>
-    <div style="background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#7c3aed;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Detect Duplicate Transactions</strong>
-      <p style="color:#6d28d9;font-size:0.825rem;line-height:1.55;margin:0;">Flag double-processed payments or repeated charges caused by merchant processing retries or system errors.</p>
-    </div>
-    <div style="background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#854d0e;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Tax &amp; Expense Preparation</strong>
-      <p style="color:#713f12;font-size:0.825rem;line-height:1.55;margin:0;">Export organized, categorized transaction summaries ready for annual tax filing or business expense reimbursements.</p>
-    </div>
-    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#0f766e;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Assess Financial Health</strong>
-      <p style="color:#115e59;font-size:0.825rem;line-height:1.55;margin:0;">Evaluate savings ratios, income stability, and expense distribution to set realistic budgeting benchmarks.</p>
-    </div>
-  </div>
-</section>
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">How to analyze a bank statement</h2>
+    <ol style="padding-left:1.5rem;">
+      <li><strong>Choose a statement file.</strong> Upload a supported CSV, TSV, Excel, ODS, OFX, QFX, QIF, or JSON file. You can also paste transaction rows into the text box.</li>
+      <li><strong>Check the columns.</strong> The analyzer tries to identify the date, description, amount, debit, credit, and balance fields. Review the column mapping and change it if a field was matched incorrectly.</li>
+      <li><strong>Run the analysis.</strong> Select Analyze Statement to build the transaction list and summary.</li>
+      <li><strong>Review categories and flags.</strong> Search the transaction descriptions, filter by type or category, and change a category when needed.</li>
+      <li><strong>Export your results.</strong> Copy the summary or download the categorized transactions as CSV, Excel, or JSON. You can also save the HTML report.</li>
+    </ol>
+    <p>Try Load Sample Statement first if you want to see the result before using your own file.</p>
+  </section>
 
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:0.5rem;">Key Analyzer Features</h2>
-  <p style="color:#475569;font-size:1rem;margin-bottom:1.5rem;max-width:820px;line-height:1.6;">Built for personal financial tracking, small business statement reviews, and transaction audits.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🏷️</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Smart Auto-Categorization</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Matches payees and merchant descriptions to 20+ built-in financial categories with instant manual overrides.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔁</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Recurring Charge Detection</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Automatically flags monthly bills, memberships, insurance premiums, and salary deposits.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📈</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Cash Flow &amp; Balance Timeline</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Visualizes monthly income vs expenses, category shares, and running account balance over time.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🏥</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Financial Health Grading</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Generates an overall financial score (A through F) based on savings rate, cash flow stability, and spending distribution.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">📤</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Export &amp; HTML Reports</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Export categorized transactions to CSV, Excel, or JSON, or download a printable HTML financial report.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔒</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Zero Cloud Uploads</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Your file is processed 100% inside your browser session. No data is stored, transmitted, or logged anywhere.</p>
-    </div>
-  </div>
-</section>
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">What the summary numbers mean</h2>
+    <ul style="padding-left:1.5rem;">
+      <li><strong>Total deposits:</strong> the sum of transaction amounts that are zero or above.</li>
+      <li><strong>Total expenses:</strong> the absolute total of transaction amounts below zero.</li>
+      <li><strong>Net cash flow:</strong> deposits minus expenses for the transactions in the file.</li>
+      <li><strong>Transactions:</strong> the number of transaction rows analyzed.</li>
+      <li><strong>Recurring payments:</strong> rows that share the same description and amount with another row.</li>
+      <li><strong>Savings rate:</strong> net cash flow divided by total deposits, shown as a percentage when deposits are above zero.</li>
+    </ul>
+    <p>These totals describe the data you loaded. They may not match your full account activity if the statement is incomplete, includes transfers, or uses a different sign convention for deposits and withdrawals.</p>
+  </section>
 
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Supported Statement &amp; File Formats</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">🏦</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">OFX / QFX / QIF</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Standard financial data exchange files exported directly from online banking portals.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📄</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">CSV / TSV</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Comma and tab delimited transaction history files with auto-header detection.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📗</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">Excel (.xlsx / .xls)</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Spreadsheet workbooks containing transaction registers or account exports.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">🔧</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">JSON &amp; XML</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Structured API payloads or XML statement exports parsed into tabular rows.</p></div>
-    </div>
-  </div>
-</section>
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">How transaction categories are assigned</h2>
+    <p>The analyzer checks words in each transaction description and uses built-in rules to suggest a category, such as groceries, rent, transport, utilities, shopping, or fees. Positive amounts are treated as income and may be placed in the Salary category when no other rule matches. This is a simple description-based match, not a connection to your bank or a trained financial model.</p>
+    <p>You can change a category in the transaction table. Check the suggested categories before using an export for bookkeeping, tax preparation, or another important task.</p>
+  </section>
 
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;"><h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Check a statement before you reconcile your records</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">When a bank statement arrives, the useful questions are practical: are all expected transactions present, do dates and amounts line up with your records, and are there entries you need to review? Use the analysis to organise the statement and spot items worth checking—not as a substitute for the bank's official record.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Start with the source</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Load the supported statement file or paste the transaction rows, then confirm the date, description, debit, credit, and balance fields are mapped correctly.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Review the results</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Review the transaction list and summary totals. Check the statement period and make sure the first and last dates match the document you intended to analyse.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Confirm before acting</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Inspect flagged or unusual entries against the original statement and your own records. Export a report only after checking the mapping and totals.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Treat flags as a prompt to investigate</h3><p style="color:#475569;line-height:1.7;">A repeated amount, unfamiliar description, or unusual transaction date is not automatically an error. Regular payments may repeat, descriptions can differ between banks, and pending or reversed transactions may need context. Open the original statement and compare the exact date and amount before deciding what an entry means.</p><p style="color:#475569;line-height:1.7;">This page helps organise and review statement data; it cannot confirm a transaction with your bank or determine whether a charge is authorised. Avoid sharing account details or exported reports unnecessarily, and keep the original statement for reference.</p></section>
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">Understand recurring and duplicate flags</h2>
+    <p>The tool marks transactions with the same description and amount as recurring. If the same description and amount appear more than twice, the matching rows are also marked as duplicates. These are pattern flags only: the tool does not compare payment dates or prove that a subscription repeats on a monthly schedule.</p>
+    <p>A repeated payment can be normal, and two different payments can have the same amount. Check the original statement before treating a flag as an error or asking your bank about a charge.</p>
+  </section>
 
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.5rem;">Frequently Asked Questions</h2>
-  <div style="display:flex;flex-direction:column;gap:1rem;max-width:860px;">
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What is a bank statement analyzer and how does it work?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">A bank statement analyzer processes raw transaction files to categorize spending, track income, detect recurring subscriptions, and evaluate cash flow stability.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Is my financial data uploaded or stored anywhere?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">No. All processing happens 100% inside your local web browser session. No data is uploaded to servers or stored in any cloud database.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Which file formats can I upload for analysis?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">OFX, QFX, QIF, CSV, TSV, Excel (.xlsx/.xls), OpenDocument (.ods), JSON, XML, and pasted text tables.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">How does automatic transaction categorization work?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">The analyzer matches merchant descriptions to 20+ spending categories (Groceries, Utilities, Rent, Salary, Restaurants, etc.). You can also manually edit categories in the transaction table.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">How are recurring payments detected?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">The engine scans payees and transaction amounts across time to flag monthly charges such as streaming subscriptions, utility bills, rent payments, and regular salary deposits.</p>
-    </details>
-  </div>
-</section>
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">Supported file types</h2>
+    <ul style="padding-left:1.5rem;">
+      <li><strong>CSV and TSV:</strong> comma-separated or tab-separated transaction tables.</li>
+      <li><strong>Excel and ODS:</strong> .xlsx, .xls, and .ods spreadsheets. The first worksheet is read.</li>
+      <li><strong>OFX and QFX:</strong> transaction records in supported OFX-style files.</li>
+      <li><strong>QIF:</strong> transaction records in QIF files.</li>
+      <li><strong>JSON:</strong> a JSON object or an array of transaction objects.</li>
+      <li><strong>Pasted text:</strong> transaction rows in a table format such as CSV or TSV.</li>
+    </ul>
+    <p>File layouts vary between banks and finance apps. Some files may need their columns mapped by hand, and not every variation of a financial file format is guaranteed to work.</p>
+  </section>
 
-<section style="margin-top:2.5rem;background:#0f172a;color:#fff;border-radius:16px;padding:2.5rem;text-align:center;">
-  <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem;">🏦</span>
-  <h2 style="font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.75rem;">Analyze Your Statement Now</h2>
-  <p style="color:#94a3b8;font-size:1.05rem;max-width:600px;margin:0 auto 1.75rem;line-height:1.6;">Upload your transaction file and get complete financial insights, spending breakdowns, and cash flow trends in seconds — with total privacy.</p>
-  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-    <a href="#drop-zone" style="padding:0.85rem 1.75rem;background:#16a34a;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;font-size:0.95rem;">🏦 Start Statement Analysis</a>
-    <a href="/analyze/data-profiler" style="padding:0.85rem 1.75rem;background:rgba(255,255,255,0.1);color:#fff;font-weight:600;border-radius:8px;text-decoration:none;font-size:0.95rem;border:1px solid rgba(255,255,255,0.2);">🔬 Data Profiler</a>
-  </div>
-</section>
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">Check your data before relying on the results</h2>
+    <ul style="padding-left:1.5rem;">
+      <li>Compare the first and last transaction dates with the original statement.</li>
+      <li>Make sure deposits and withdrawals use the correct columns and signs.</li>
+      <li>Check the currency and number format. The summary currently displays a dollar sign, so it should not be treated as currency conversion.</li>
+      <li>Review categories and repeated-transaction flags instead of assuming every suggestion is correct.</li>
+      <li>Keep the original statement and compare important totals before using an exported report.</li>
+    </ul>
+    <p>The A–F label is a simple score based on the calculated savings rate. It is not a formal measure of financial health, creditworthiness, or ability to repay debt. This tool is for organizing transaction data, not financial, tax, or legal advice.</p>
+  </section>
+
+  <section style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Frequently asked questions</h2>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does this tool connect to my bank account?</summary>
+        <p style="margin:.75rem 0 0;">No. You choose a statement file or paste transaction data. The tool does not sign in to your bank or retrieve live account information.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Are my statement files uploaded?</summary>
+        <p style="margin:.75rem 0 0;">The page reads and analyzes the selected file in your browser. It does not send the transaction contents to a DataFrog conversion server.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Why are my transactions in the wrong category?</summary>
+        <p style="margin:.75rem 0 0;">Categories are suggested by matching words in the description. A merchant name may not match the built-in rules, so choose the correct category from the transaction table.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does a recurring flag mean I have a subscription?</summary>
+        <p style="margin:.75rem 0 0;">No. It means the same description and amount appear more than once. The tool does not check whether the payments follow a monthly or other regular schedule.</p>
+      </details>
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+        <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can I export the analyzed transactions?</summary>
+        <p style="margin:.75rem 0 0;">Yes. You can export the categorized transaction list as CSV, Excel, or JSON, copy a short summary, or download an HTML report.</p>
+      </details>
+    </div>
+  </section>
+</article>
 
 <!-- ═══════════════════════════════════════════════════
      JAVASCRIPT — BANK STATEMENT ANALYSIS ENGINE
