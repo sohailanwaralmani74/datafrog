@@ -63,34 +63,34 @@ permalink: /analyze/xml-analyzer
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How does the XML Analyzer differ from the XML Viewer?",
+      "name": "Why does the analyzer reject my XML file?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "While the XML Viewer focuses on tree navigation and XPath inspection, the XML Analyzer performs deep structural profiling, element frequency analysis, namespace usage auditing, nesting depth tracking, and automated quality checks."
+        "text": "The document may not be well-formed. Check for missing closing tags, unescaped special characters, incorrect quotation marks, and more than one root element."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my XML document uploaded to any server for analysis?",
+      "name": "Does a repeated tag mean the XML is wrong?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, 100% private. Your XML document is parsed, profiled, and audited entirely inside your web browser's local memory using DOMParser. Zero data is sent to external servers."
+        "text": "No. Repeated tags are common in XML lists. The tag frequency report shows how often an element appears; it does not label repetition as an error by itself."
       }
     },
     {
       "@type": "Question",
-      "name": "What metrics are audited by the XML Analyzer?",
+      "name": "Does the tool validate an XSD schema?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool audits total elements, attributes, text nodes, comments, CDATA sections, maximum nesting depth, deepest element path, namespace URIs, empty elements, and duplicate IDs."
+        "text": "No. It analyzes document structure and selected quality patterns, but it does not perform full validation against an external XSD schema."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I export the XML structure summary report?",
+      "name": "Can I export element statistics?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! You can copy the generated text report, download the executive summary file, or click 'Export Stats CSV' to save element frequencies and metrics as a CSV file."
+        "text": "Yes. Use the export option to save element statistics as a CSV file."
       }
     }
   ]
