@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "Deduplicate Data - Remove Duplicate Rows & Records"
+title: "Deduplicate Data | DataFrog"
 short_name: "Deduplicate"
-description: "Deduplicate datasets locally in browser. Remove exact & fuzzy duplicate rows from CSV or JSON files with custom column matching & zero server uploads."
+description: "Remove repeated records from CSV, Excel, JSON, XML, and other supported files. Choose matching columns, review duplicate groups, and export cleaned data."
 keywords: "deduplicate, deduplicate data, data deduplication, duplicate remover, remove duplicate data, remove duplicate rows, remove duplicate records, clean duplicate data, duplicate removal tool"
 category: "Analyze"
 permalink: /analyze/deduplicate
@@ -263,204 +263,40 @@ author_id: gourav-mishra
 <!-- ═══════════════════════════════════════════════════
      INFORMATIONAL CONTENT SECTIONS
 ═══════════════════════════════════════════════════ -->
-<section style="margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin-bottom:0.75rem;">What is Data Deduplication?</h2>
-  <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;margin-bottom:1rem;">
-    Data deduplication is a specialized data cleaning technique designed to identify, consolidate, and eliminate redundant records within structured datasets. In raw databases, spreadsheet exports, and software integrations, duplicate entries often arise from multiple data feeds, manual data entry errors, system retries, or merging datasets from disparate departments.
-  </p>
-  <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;margin-bottom:1rem;">
-    Unlike basic filtering, effective deduplication lets you specify exact matching rules and select a smart retention strategy. For instance, when identical customer records appear multiple times, you can choose to retain the first submission, keep the most recently updated entry, or preserve the row containing the highest number of populated fields.
-  </p>
-  <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;">
-    By systematically purging duplicate records while preserving complete, single-source truths, data deduplication forms the bedrock of reliable analytics, database maintenance, and data governance.
-  </p>
+<section style="padding:2.5rem 0;border-top:1px solid #e2e8f0;color:#334155;line-height:1.7;">
+<h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;">Remove repeated records from a dataset</h2>
+<p>Duplicate rows can make totals too high, repeat customer details, or make a dataset harder to use. This tool compares records and helps you keep one copy of each matching group. You choose which fields define a match and which record to keep.</p>
+<h3>How to deduplicate your data</h3>
+<ol style="padding-left:1.5rem;">
+<li>Upload a supported file or paste data into the input area. You can use the sample dataset to test the tool.</li>
+<li>Choose whether to compare every column or only selected key columns.</li>
+<li>Choose the matching and normalization options. These control how values are compared.</li>
+<li>Run Deduplicate Dataset and review the retained rows, removed rows, and duplicate groups.</li>
+<li>Inspect groups before exporting. Download the cleaned data or a report when the results look right.</li>
+</ol>
+<h3>Choose what counts as a duplicate</h3>
+<p>When all columns are selected, records are compared using their row values. When you select key columns, records with matching values in those fields are grouped together even if other columns differ. For example, you might match customer records by email address rather than by every field.</p>
+<p>Normalization can make comparisons less strict by treating selected differences, such as letter case or extra spaces, as equivalent. This can help find records that look different but refer to the same thing. It can also group values that you may want to keep separate, so check the options and review the groups.</p>
+<h3>Choose which record to keep</h3>
+<p>A duplicate group may contain several rows. The retention rule decides which row stays in the cleaned dataset. Check the preview and grouped results to make sure the retained row contains the details you need. Do not assume that the first row is always the most complete or most recent record.</p>
+<h3>Review the results before exporting</h3>
+<ul style="padding-left:1.5rem;">
+<li>Compare the original row count with the retained and removed counts.</li>
+<li>Open duplicate groups and check the fields used for matching.</li>
+<li>Look for records that were grouped because of broad key columns or normalization.</li>
+<li>Keep a copy of the original file so you can restore records if needed.</li>
+</ul>
+<h3>Supported data formats</h3>
+<p>The file picker accepts CSV, TSV, PSV, TXT, Excel, JSON, JSON Lines, NDJSON, XML, YAML, and YML files. The exact structure of a file can affect how rows and fields are read. Check the preview if your file contains nested objects, lists, or an unusual layout.</p>
+<h3>Frequently asked questions</h3>
+<div style="display:flex;flex-direction:column;gap:1rem;">
+<details><summary style="font-weight:700;cursor:pointer;">Does the tool delete my original file?</summary><p>No. It creates a cleaned result in the page. Your original file is not changed.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Can I find duplicates using only one column?</summary><p>Yes. Select the column that should identify a matching record, such as an email address or account code. Review the groups because two different records can share the same value.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Can I export the cleaned data?</summary><p>Yes. The tool can export the deduplicated rows as CSV, Excel, or JSON and can create a report of the results.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Does deduplication always mean removing a row?</summary><p>No. A repeated row may be valid in some datasets. Check the records and your data rules before deciding which rows should be removed.</p></details>
+</div>
 </section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Why Removing Duplicate Data Matters</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#1d4ed8;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Accurate Reporting &amp; KPIs</strong>
-      <p style="color:#1e40af;font-size:0.825rem;line-height:1.55;margin:0;">Duplicate rows skew aggregates like counts, sums, and averages, leading to overreported customer totals or inflated revenue metrics that misinform business decisions.</p>
-    </div>
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#15803d;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Reduced Operational Costs</strong>
-      <p style="color:#166534;font-size:0.825rem;line-height:1.55;margin:0;">In marketing campaigns and SMS broadcasts, deduplicating contact lists prevents sending duplicate messages to the same person, cutting API and messaging costs.</p>
-    </div>
-    <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#c2410c;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Prevent Billing &amp; Order Errors</strong>
-      <p style="color:#9a3412;font-size:0.825rem;line-height:1.55;margin:0;">Double-processed invoices or repeated order entries trigger customer complaints, costly refund workflows, and accounting reconciliation challenges.</p>
-    </div>
-    <div style="background:#faf5ff;border:1px solid #e9d5ff;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#7c3aed;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Enhanced AI &amp; ML Model Training</strong>
-      <p style="color:#6d28d9;font-size:0.825rem;line-height:1.55;margin:0;">Deduplicating training datasets eliminates data leakage and overrepresentation of specific records, leading to fairer and more accurate predictive models.</p>
-    </div>
-    <div style="background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#854d0e;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Database Health &amp; Storage Efficiency</strong>
-      <p style="color:#713f12;font-size:0.825rem;line-height:1.55;margin:0;">Clean datasets load faster, consume less memory, and reduce index size in downstream relational databases or data warehouses.</p>
-    </div>
-    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:1.25rem;">
-      <strong style="color:#0f766e;font-size:0.9rem;display:block;margin-bottom:0.4rem;">Strict Data Privacy &amp; Governance</strong>
-      <p style="color:#115e59;font-size:0.825rem;line-height:1.55;margin:0;">Consolidating duplicate records ensures user consent preferences and privacy requests are applied accurately across all customer touchpoints.</p>
-    </div>
-  </div>
-</section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:0.5rem;">Key Deduplication Features</h2>
-  <p style="color:#475569;font-size:1rem;margin-bottom:1.5rem;max-width:820px;line-height:1.6;">Designed for data engineers, analysts, and business professionals who require fast, private, and precise data cleaning.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🎛️</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Flexible Retention Rules</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Choose to keep the first row, the last row, or the row with the most populated non-empty fields in every duplicate group.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔑</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Custom Key Column Selection</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Deduplicate using specific key columns (e.g. Email, Order ID, SKU) or compare full row content across all columns.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔤</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Value Normalization</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Ignore case differences, trim leading/trailing spaces, collapse internal whitespace, and strip punctuation to catch subtle duplicate variations.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔍</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Grouped Cluster Inspection</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Review each duplicate cluster in a dedicated grouped UI to verify which record was retained and inspect removed rows before exporting.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">💾</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Multi-Format Export</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Export your cleaned dataset to CSV, Excel (.xlsx), or JSON format, or download an HTML report containing full audit metrics.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
-      <div style="font-size:1.75rem;margin-bottom:0.6rem;">🛡️</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">100% In-Browser Privacy</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">Zero data uploads. All parsing, comparison, deduplication, and file generation happens entirely in local browser memory.</p>
-    </div>
-  </div>
-</section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Supported Dataset Formats</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📄</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">CSV / TSV / PSV</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Delimited text files with automatic separator detection (comma, tab, pipe, semicolon).</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📗</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">Excel (.xlsx / .xls)</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Excel workbooks parsed seamlessly in-browser using SheetJS integration.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">🔧</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">JSON / JSON Lines</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">JSON object arrays and line-delimited JSONL/NDJSON datasets with nested object flattening.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📜</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">XML</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Tabular XML with repeating elements extracted as rows and attributes as columns.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📝</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">YAML</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">YAML mapping sequences converted into tabular rows for instant deduplication.</p></div>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.1rem;display:flex;align-items:flex-start;gap:0.75rem;">
-      <span style="font-size:1.5rem;flex-shrink:0;">📋</span>
-      <div><strong style="font-size:0.9rem;color:#0f172a;">Clipboard Tables</strong><p style="color:#475569;font-size:0.8rem;line-height:1.5;margin:0.25rem 0 0;">Copy rows directly from Excel, Google Sheets, or web tables and paste into the input area.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;"><h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Remove repeated records without losing the right entry</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">Duplicate rows can inflate totals, repeat contacts, or cause an import to create the same record twice. Before removing anything, decide what makes two rows duplicates in this dataset and which version should be kept. The right rule depends on whether you are cleaning a contact list, transaction export, inventory, or another table.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Start with the source</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Load the dataset and check that headers and columns are interpreted correctly.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Review the results</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Choose the key columns that identify a duplicate, then select the available rule for which matching row to retain.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Confirm before acting</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Review several duplicate groups, including rows that match on the key but differ in other fields. Export the cleaned data only after confirming the result.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Choose a matching rule that fits the records</h3><p style="color:#475569;line-height:1.7;">Matching every column finds exact duplicate rows but may miss repeated people whose phone number or address differs. Matching only a name can remove valid records when several people share that name. A stable ID or a combination of fields is often a better key when the dataset provides one.</p><p style="color:#475569;line-height:1.7;">Deduplication can discard information if the retention rule is wrong. Keep the original file, check row counts before and after cleaning, and inspect conflicting values before importing the result into another system.</p></section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Common Types of Duplicate Records</h2>
-  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:820px;">
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
-      <strong style="color:#0f172a;font-size:0.95rem;">Customer &amp; Lead Lists</strong>
-      <p style="color:#475569;font-size:0.875rem;margin:0.3rem 0 0;line-height:1.55;">Repeated contact entries created from multiple webform submissions, trade show lead lists, or CRM synchronization errors.</p>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
-      <strong style="color:#0f172a;font-size:0.95rem;">Product Catalogs &amp; Inventories</strong>
-      <p style="color:#475569;font-size:0.875rem;margin:0.3rem 0 0;line-height:1.55;">Duplicate SKUs or product items generated when merging supplier feeds or updating inventory spreadsheets.</p>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
-      <strong style="color:#0f172a;font-size:0.95rem;">Transaction &amp; Order Files</strong>
-      <p style="color:#475569;font-size:0.875rem;margin:0.3rem 0 0;line-height:1.55;">Duplicate payments or transaction lines resulting from batch retry jobs or pipeline re-ingestions.</p>
-    </div>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
-      <strong style="color:#0f172a;font-size:0.95rem;">Log &amp; Telemetry Streams</strong>
-      <p style="color:#475569;font-size:0.875rem;margin:0.3rem 0 0;line-height:1.55;">Repeated event records emitted by at-least-once message brokers or redundant server log collectors.</p>
-    </div>
-  </div>
-</section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Best Practices for Data Deduplication</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;max-width:900px;">
-    <div style="padding:1rem;border-left:4px solid #2563eb;">
-      <strong style="color:#0f172a;font-size:0.9rem;">Define Business Identifiers</strong>
-      <p style="color:#475569;font-size:0.825rem;line-height:1.55;margin:0.35rem 0 0;">Deduplicate based on true business keys (e.g. Email + Phone, SKU, National ID) rather than requiring every single column to match.</p>
-    </div>
-    <div style="padding:1rem;border-left:4px solid #16a34a;">
-      <strong style="color:#0f172a;font-size:0.9rem;">Use Most Complete Record Strategy</strong>
-      <p style="color:#475569;font-size:0.825rem;line-height:1.55;margin:0.35rem 0 0;">When duplicate rows contain partial missing fields, choose "Keep Most Complete Record" to preserve maximum information density.</p>
-    </div>
-    <div style="padding:1rem;border-left:4px solid #ea580c;">
-      <strong style="color:#0f172a;font-size:0.9rem;">Normalize Formatting First</strong>
-      <p style="color:#475569;font-size:0.825rem;line-height:1.55;margin:0.35rem 0 0;">Enable case-insensitivity and space normalization to catch duplicates hidden by inconsistent capitalizations or whitespace padding.</p>
-    </div>
-    <div style="padding:1rem;border-left:4px solid #9333ea;">
-      <strong style="color:#0f172a;font-size:0.9rem;">Review Group Clusters Before Production</strong>
-      <p style="color:#475569;font-size:0.825rem;line-height:1.55;margin:0.35rem 0 0;">Always check the grouped duplicate review panel to confirm that records flagged for removal are true duplicates and not separate entities.</p>
-    </div>
-  </div>
-</section>
-
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;">
-  <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.5rem;">Frequently Asked Questions</h2>
-  <div style="display:flex;flex-direction:column;gap:1rem;max-width:860px;">
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What is data deduplication and how does it work?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">Data deduplication identifies redundant rows in a dataset and removes duplicates while retaining a single representative record per duplicate cluster based on chosen retention rules.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What retention strategies can I use when deduplicating?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">You can choose to keep the first occurrence, the last occurrence, or the record with the most populated non-empty fields in each duplicate group.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Which file formats can I deduplicate?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">CSV, TSV, PSV, Excel (.xlsx/.xls), JSON, JSON Lines, XML, YAML, and clipboard text tables.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Is my data sent to a server for processing?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">No. All processing happens 100% locally in your web browser. No data is uploaded or logged anywhere.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Can I preview the duplicate groups before exporting?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">Yes, the tool displays a dedicated Grouped Duplicate Clusters Review section where you can inspect retained vs removed records prior to exporting.</p>
-    </details>
-    <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
-      <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Can I deduplicate based on specific columns instead of whole rows?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">Yes, you can select specific key comparison columns (like Email or ID) to define duplicates even if secondary columns differ.</p>
-    </details>
-  </div>
-</section>
-
-<section style="margin-top:2.5rem;background:#0f172a;color:#fff;border-radius:16px;padding:2.5rem;text-align:center;">
-  <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem;">🧹</span>
-  <h2 style="font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.75rem;">Deduplicate Your Dataset Now</h2>
-  <p style="color:#94a3b8;font-size:1.05rem;max-width:600px;margin:0 auto 1.75rem;line-height:1.6;">Upload your data, set your retention policy, and download clean, single-source records in seconds — fully private and in-browser.</p>
-  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-    <a href="#drop-zone" style="padding:0.85rem 1.75rem;background:#16a34a;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;font-size:0.95rem;">🧹 Start Deduplicating</a>
-    <a href="/analyze/duplicate-data-finder" style="padding:0.85rem 1.75rem;background:rgba(255,255,255,0.1);color:#fff;font-weight:600;border-radius:8px;text-decoration:none;font-size:0.95rem;border:1px solid rgba(255,255,255,0.2);">🔎 Duplicate Data Finder</a>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════
-     JAVASCRIPT — DEDUPLICATION ENGINE
+JAVASCRIPT — DEDUPLICATION ENGINE
 ═══════════════════════════════════════════════════ -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
