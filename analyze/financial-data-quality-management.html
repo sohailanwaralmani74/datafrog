@@ -81,34 +81,42 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is financial data quality management?",
+      "name": "Does the tool reconcile every type of financial statement?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Financial data quality management is the systematic practice of evaluating, profiling, and monitoring financial datasets for accuracy, completeness, consistency, validity, balance math reconciliation, and currency integrity."
+        "text": "No. It checks fields and rules it can identify in the uploaded dataset. Different statement layouts may need manual column mapping, and some accounting rules are outside its checks."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my uploaded financial data secure and private?",
+      "name": "Why does a balance check show a difference?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100% private. All processing occurs strictly inside your web browser's local JavaScript engine. No data is sent to external servers, cloud storage, or third-party APIs."
+        "text": "The opening balance, debit and credit columns, running balance, sign convention, or tolerance may not match the source file's format. Check the column mapping and compare flagged entries with the original records."
       }
     },
     {
       "@type": "Question",
-      "name": "How does the tool perform balance reconciliation checks?",
+      "name": "Can I change the validation tolerance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool automatically detects opening balance, debit, credit, and closing balance columns or running balance sequences, calculating mathematical deltas to verify if Opening + Credits - Debits equals Closing within user-configurable tolerance."
+        "text": "Yes. The rules panel includes configurable tolerance settings. Choose values that reflect the precision and rules used by your financial data source."
       }
     },
     {
       "@type": "Question",
-      "name": "Does this tool detect fraudulent transactions or provide financial advice?",
+      "name": "Does a warning mean a transaction is fraudulent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The tool is a static data quality profiling engine. It checks mathematical consistency, formatting errors, and statistical outliers. Outliers are labeled strictly as statistical anomalies or data quality issues, never as fraud or financial advice."
+        "text": "No. A warning only points to a pattern that needs review. It does not establish intent, fraud, or an accounting error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the assessment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can export the assessment report in the available report formats, including a structured JSON report."
       }
     }
   ]
