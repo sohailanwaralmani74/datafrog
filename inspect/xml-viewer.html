@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "XML Viewer - Interactive XML Hierarchy Inspector | DataFrog"
+title: "XML Viewer - Open, Validate & Explore XML Tree Structure Online"
 short_name: "XML Viewer"
-description: "Inspect & explore XML documents locally in browser. View interactive tree nodes, search attributes, & format XML data with zero server data uploads online."
+description: "Open XML text or files in an interactive tree. Inspect elements and attributes, search nodes, copy element paths, validate XML syntax, and format the document."
 keywords: "XML Viewer, View XML Online, XML File Viewer, Open XML File, XML Tree Viewer, XML Reader, Online XML Viewer, View XML File, XML Structure Viewer"
 category: "Inspect"
 permalink: /inspect/xml-viewer
@@ -66,7 +66,7 @@ permalink: /inspect/xml-viewer
       "name": "Is my XML data safe when using this XML Viewer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100%. All XML parsing, validation, and tree rendering happen entirely inside your local browser using DOMParser. No data or files are sent to any server."
+        "text": "XML parsing and tree rendering take place in your browser. The XML content is not uploaded to a DataFrog analysis server, although the page may load normal website resources."
       }
     },
     {
@@ -82,7 +82,7 @@ permalink: /inspect/xml-viewer
       "name": "Does the XML Viewer highlight syntax errors?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! The tool automatically validates XML syntax using browser DOMParser, highlighting invalid tags, unclosed nodes, or missing attributes with exact line error callouts."
+        "text": "The viewer uses the browser's XML parser to check whether the document is well-formed. Parser errors can point you toward a problem, but this is not the same as validating the document against an XSD or other schema."
       }
     },
     {
