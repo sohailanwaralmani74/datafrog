@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "XML Analyzer - Structure Profiling & Node Metrics | DataFrog"
+title: "XML Analyzer | DataFrog"
 short_name: "XML Analyzer"
-description: "Analyze XML document structure locally in browser. Inspect element hierarchies, attribute counts, node depths, & data quality metrics with 100% privacy."
+description: "Review XML elements, attributes, namespaces, nesting depth, repeated IDs, and selected structure checks in your browser."
 keywords: "XML Analyzer, Analyze XML, XML File Analyzer, XML Structure Analyzer, XML Data Analyzer, XML Analysis Tool, Analyze XML Online, XML Statistics"
 category: "Analyze"
 permalink: /analyze/xml-analyzer
@@ -313,49 +313,15 @@ permalink: /analyze/xml-analyzer
 <!-- ═══════════════════════════════════════════════════
      HOW TO USE SECTION
 ═══════════════════════════════════════════════════ -->
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;"><h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Understand a large XML file before editing it</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">When an XML export contains hundreds of tags or deeply nested records, opening it as plain text can make patterns hard to spot. Analyse the document first to see which elements repeat, how attributes are used, and where the deepest branches occur.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Start with the source</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Load the XML file or paste the document you want to inspect.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Review the results</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Review element and attribute counts, repeated tags, nesting depth, and any reported structure warnings.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Confirm before acting</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Use the results to locate the sections that need attention, then open the original XML or an XML viewer to inspect their actual values.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Frequency is not the same as a fault</h3><p style="color:#475569;line-height:1.7;">Repeated elements are normal in many XML documents because each record may use the same tags. Deep nesting can reflect the data model rather than a defect. Use the metrics to understand the document's shape and to identify patterns that look unexpected for your particular file.</p><p style="color:#475569;line-height:1.7;">An analysis summary does not guarantee that the XML matches a required schema or that a receiving application will accept it. Use an XML validator when you need to check syntax, and compare the document with the expected schema or application rules when required.</p></section>
-
-<!-- ═══════════════════════════════════════════════════
-     FREQUENTLY ASKED QUESTIONS
-═══════════════════════════════════════════════════ -->
-<section style="padding: 3rem 0; border-top: 1px solid #e2e8f0;">
-  <div style="max-width: 900px; margin: 0 auto;">
-    <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h2>
-
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">How does the XML Analyzer differ from the XML Viewer?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          While the XML Viewer focuses on tree navigation and XPath inspection, the XML Analyzer performs deep structural profiling, element frequency analysis, namespace usage auditing, nesting depth tracking, and automated quality checks.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Is my XML document uploaded to any server for analysis?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          No, 100% private. Your XML document is parsed, profiled, and audited entirely inside your web browser's local memory using DOMParser. Zero data is sent to external servers.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">What metrics are audited by the XML Analyzer?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          The tool audits total elements, attributes, text nodes, comments, CDATA sections, maximum nesting depth, deepest element path, namespace URIs, empty elements, and duplicate IDs.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Can I export the XML structure summary report?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes! You can copy the generated text report, download the executive summary file, or click <strong>Export Stats CSV</strong> to save element frequencies and metrics as a CSV file.
-        </p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════
-     INTERACTIVE JAVASCRIPT ANALYZER LOGIC
+<section style="padding:2.5rem 0;border-top:1px solid #e2e8f0;color:#334155;line-height:1.7;">
+<h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;">Understand the structure of an XML document</h2>
+<p>XML uses elements, attributes, and nested tags to organize information. A large XML file can be difficult to review by eye. The XML Analyzer summarizes its elements, attributes, namespaces, nesting depth, and selected structure checks so you can find areas that need attention.</p>
+<h3>How to analyze an XML file</h3><ol style="padding-left:1.5rem;"><li>Choose an XML file or paste the XML document into the input area.</li><li>Run the analysis. The document must be well-formed XML so the browser can read it.</li><li>Review element and attribute counts, tag frequencies, and nesting depth.</li><li>Inspect namespace details and the quality audit for empty elements or repeated ID values.</li><li>Copy the summary or export element statistics as CSV.</li></ol>
+<h3>What the analyzer checks</h3><ul style="padding-left:1.5rem;"><li><strong>Element frequencies:</strong> counts how often each element tag appears.</li><li><strong>Attributes:</strong> summarizes attributes used by elements.</li><li><strong>Namespaces:</strong> shows namespace information declared in the document.</li><li><strong>Nesting depth:</strong> identifies how deeply elements are nested.</li><li><strong>Empty elements:</strong> counts elements that contain no text or child content.</li><li><strong>Repeated ID values:</strong> checks for repeated values in ID attributes.</li><li><strong>Quality score:</strong> subtracts points for selected patterns, including deep nesting, repeated IDs, and a high share of empty elements.</li></ul>
+<h3>Understand warnings in context</h3><p>An element that appears many times is not necessarily a problem. XML commonly uses repeated elements to represent lists. Empty elements may also be allowed by the format or application. Check the document's schema and the rules of the system that will use it before changing the data.</p><p>A repeated ID value may be a concern when the document or its schema expects IDs to be unique. Confirm which attributes are intended to act as IDs; not every attribute named id has the same meaning in every XML format.</p>
+<h3>Well-formed XML and schema validation</h3><p>This analyzer checks the document structure that the browser's XML parser can read. A well-formed document follows XML syntax rules, such as matching opening and closing tags. That does not prove that it follows a particular XSD schema or meets the business rules of the application. This is not a full XSD validator.</p>
+<h3>Frequently asked questions</h3><div style="display:flex;flex-direction:column;gap:1rem;"><details><summary style="font-weight:700;cursor:pointer;">Why does the analyzer reject my XML file?</summary><p>The document may not be well-formed. Check for missing closing tags, unescaped special characters, incorrect quotation marks, and more than one root element.</p></details><details><summary style="font-weight:700;cursor:pointer;">Does a repeated tag mean the XML is wrong?</summary><p>No. Repeated tags are common in XML lists. The tag frequency report shows how often an element appears; it does not label repetition as an error by itself.</p></details><details><summary style="font-weight:700;cursor:pointer;">Does the tool validate an XSD schema?</summary><p>No. It analyzes document structure and selected quality patterns, but it does not perform full validation against an external XSD schema.</p></details><details><summary style="font-weight:700;cursor:pointer;">Can I export element statistics?</summary><p>Yes. Use the export option to save element statistics as a CSV file.</p></details></div></section>
+INTERACTIVE JAVASCRIPT ANALYZER LOGIC
 ═══════════════════════════════════════════════════ -->
 <script>
 (function() {
