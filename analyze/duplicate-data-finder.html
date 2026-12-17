@@ -28,58 +28,34 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is duplicate data and why does it cause problems?",
+      "name": "Does the finder remove duplicates automatically?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Duplicate data refers to records, rows, or values that appear more than once within a dataset, often due to data entry errors, system migrations, repeated imports, or integration failures. Duplicate records inflate reporting metrics, distort analytics, cause incorrect counts, and waste storage. In customer databases they cause multiple communications to the same person; in transactional systems they can lead to double billing or incorrect financial totals."
+        "text": "It identifies and groups matching rows. You can export a cleaned copy, but the original file is not changed."
       }
     },
     {
       "@type": "Question",
-      "name": "Which file formats does the Duplicate Data Finder support?",
+      "name": "Can two rows be duplicates even if other columns differ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool supports CSV, TSV, PSV (pipe-separated), semicolon-delimited, Excel workbooks (.xlsx and .xls), JSON arrays, JSON Lines (JSONL/NDJSON), XML with repeating child elements, YAML sequences, and clipboard table pastes. Format detection is automatic based on file extension and content structure."
+        "text": "Yes. Choose key-column matching and select the fields that define a record. Rows that match in those fields can be grouped even if other values differ."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my data uploaded to any server during duplicate detection?",
+      "name": "Why did the tool group records with different capitalization?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All duplicate detection runs entirely inside your web browser using client-side JavaScript. Your file is read into local browser memory and never transmitted to any external server, cloud service, or third-party system. Safe for sensitive datasets including personal records, financial data, and regulated information."
+        "text": "Normalization settings can make comparisons ignore letter case or extra spaces. Review those settings if the difference matters in your data."
       }
     },
     {
       "@type": "Question",
-      "name": "What matching options are available for finding duplicates?",
+      "name": "Can I download only the duplicate rows?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool offers exact matching (full record equality), case-insensitive matching, whitespace normalization, punctuation stripping, empty-value skipping, and composite multi-column key matching where you select only the columns that define a duplicate."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I export only the duplicate records or the clean dataset?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. You can export the duplicate records only, the unique (clean) records only, a JSON report containing both sets, or a formatted HTML summary report."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I find duplicates using only specific columns?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "After loading your dataset, use the Column Key panel to select which columns form the duplicate identifier. For example, selecting 'email' and 'phone' together will flag any rows where both those fields match another row, even if other columns differ."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How large a dataset can the tool handle?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The tool handles datasets up to several hundred thousand rows comfortably within modern browser memory limits. There is no server-side limit since all computation happens locally."
+        "text": "Yes. Use the duplicate export option to save matching records as a CSV file."
       }
     }
   ]
