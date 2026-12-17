@@ -67,34 +67,34 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is my Excel workbook safe during analysis?",
+      "name": "Can it analyze an XLSM workbook?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100%. Your Excel file (.xlsx, .xls, .xlsm) is parsed, profiled, and audited entirely inside your web browser's local memory using client-side JavaScript. Zero data or files are uploaded to any external server."
+        "text": "Yes. The file picker accepts XLSM files as well as XLSX and XLS. Review the output and keep the original file, especially if it contains macros."
       }
     },
     {
       "@type": "Question",
-      "name": "Which workbook metrics are audited by the Excel Analyzer?",
+      "name": "Does the analyzer fix formula errors?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool audits total worksheets, visible vs hidden sheets, row and column counts per sheet, formula counts, formula error detection (#N/A, #REF!), cell data type distribution, merged cells, and missing value ratios."
+        "text": "No. It reports formula error findings so you can inspect and correct them in your spreadsheet application."
       }
     },
     {
       "@type": "Question",
-      "name": "Which Excel file formats are supported?",
+      "name": "Does the quality score prove that my workbook is correct?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool supports .xlsx, .xls, .xlsm, and .csv spreadsheet formats."
+        "text": "No. The score is based on formula-error and merged-cell checks. It does not validate every calculation or business rule."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I export the workbook analysis report?",
+      "name": "Can I export worksheet statistics?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! You can copy the generated text report, download the executive summary file, or click 'Export Stats CSV' to save worksheet and column statistics as a CSV file."
+        "text": "Yes. Use the export option to save worksheet statistics as a CSV file."
       }
     }
   ]
