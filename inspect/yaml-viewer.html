@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "YAML Viewer - Interactive YAML Structure Inspector"
+title: "YAML Viewer - Open, Validate & Explore YAML Files Online"
 short_name: "YAML Viewer"
-description: "Inspect & explore YAML documents locally in browser. View interactive tree nodes, validate syntax, & format YAML structure with total browser privacy."
+description: "Open YAML text or files in an interactive tree. Inspect nested keys and values, search the document, copy node paths, and review parsing errors."
 keywords: "YAML Viewer, View YAML Online, YAML File Viewer, Open YAML File, YAML Parser, YAML Tree Viewer, YAML Reader, YAML Viewer Online, Inspect YAML"
 category: "Inspect"
 permalink: /inspect/yaml-viewer
@@ -66,7 +66,7 @@ permalink: /inspect/yaml-viewer
       "name": "Is my YAML data safe when using this YAML Viewer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100%. All YAML parsing, validation, and tree building happen entirely inside your local browser. No data or files are sent to any external server."
+        "text": "The YAML content is parsed in your browser. It is not uploaded to a DataFrog analysis server, although the page may load normal website resources."
       }
     },
     {
@@ -82,7 +82,7 @@ permalink: /inspect/yaml-viewer
       "name": "How does the YAML Viewer handle indentation and syntax errors?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The built-in parser automatically detects indentation mismatch, unclosed quotes, or invalid colons, highlighting the error line number and detailed syntax message."
+        "text": "When parsing fails, the viewer reports the parser error to help you locate the problem. Check indentation, colons, quotes, and nearby list markers; not every application-specific YAML rule is checked."
       }
     },
     {
@@ -317,7 +317,7 @@ permalink: /inspect/yaml-viewer
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
       <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 100% Client-Side Privacy</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Zero external requests. Your YAML configuration files stay 100% inside your local browser memory.</p>
+      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">YAML content is parsed in your browser and is not uploaded to a DataFrog analysis server. The page may still load normal website resources.</p>
     </div>
   </div>
 </section>
