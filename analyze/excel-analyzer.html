@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "Excel Analyzer - Workbook Statistics & Data Auditing"
+title: "Excel Analyzer | DataFrog"
 short_name: "Excel Analyzer"
-description: "Analyze Excel spreadsheets (.xlsx, .xls) locally in browser. Profile sheet statistics, inspect formulas, & evaluate data quality with 100% data privacy."
+description: "Review Excel workbooks for worksheet structure, cell types, formula errors, and merged cells. Export worksheet statistics from your browser."
 keywords: "Excel Analyzer, Analyze Excel, Excel File Analyzer, Excel Workbook Analyzer, XLSX Analyzer, Spreadsheet Analyzer, Analyze Excel Online, Excel Data Analysis"
 category: "Analyze"
 permalink: /analyze/excel-analyzer
@@ -350,49 +350,45 @@ author_id: gourav-mishra
 <!-- ═══════════════════════════════════════════════════
      HOW TO USE SECTION
 ═══════════════════════════════════════════════════ -->
-<section style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid #e2e8f0;"><h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:1.25rem;">Find workbook issues before you rely on the numbers</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">If a workbook has many sheets or formulas, it can be difficult to check it cell by cell. Start with the workbook summary to find formula errors, unusual cell types, merged areas, and other patterns that deserve a closer look before you share or use the spreadsheet.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">1. Start with the source</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Open the workbook and select the sheet or sheets you need to review.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">2. Review the results</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Look at the worksheet metrics and formula audit. Note warnings such as broken references, unusual data types, or merged cells in areas where consistent rows are expected.</p></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;"><strong style="font-size:.95rem;color:#0f172a;">3. Confirm before acting</strong><p style="color:#475569;font-size:.875rem;line-height:1.6;margin:.5rem 0 0;">Inspect the affected cells in the original workbook and export or copy the summary if you need a review record.</p></div></div><h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">A warning needs context</h3><p style="color:#475569;line-height:1.7;">Merged cells may be intentional in a title or report heading but troublesome in a table that will be sorted or imported. A formula warning may affect a key calculation, while an unusual cell type can be correct for a mixed-purpose column. Check where the issue occurs and what the workbook is used for.</p><p style="color:#475569;line-height:1.7;">The analysis can point you to possible problems, but it does not prove that every formula is correct or that the workbook's business logic is sound. Keep the source workbook and verify important totals against a trusted reference.</p></section>
-
-<!-- ═══════════════════════════════════════════════════
-     FREQUENTLY ASKED QUESTIONS
-═══════════════════════════════════════════════════ -->
-<section style="padding: 3rem 0; border-top: 1px solid #e2e8f0;">
-  <div style="max-width: 900px; margin: 0 auto;">
-    <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h2>
-
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Is my Excel workbook safe during analysis?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes, 100%. Your Excel file (.xlsx, .xls, .xlsm) is parsed, profiled, and audited entirely inside your web browser's local memory using client-side JavaScript. Zero data or files are uploaded to any external server.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Which workbook metrics are audited by the Excel Analyzer?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          The tool audits total worksheets, visible vs hidden sheets, row and column counts per sheet, formula counts, formula error detection (#N/A, #REF!), cell data type distribution, merged cells, and missing value ratios.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Which Excel file formats are supported?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          The tool supports <code>.xlsx</code>, <code>.xls</code>, <code>.xlsm</code>, and <code>.csv</code> spreadsheet formats.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Can I export the workbook analysis report?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes! You can copy the generated text report, download the executive summary file, or click <strong>Export Stats CSV</strong> to save worksheet and column statistics as a CSV file.
-        </p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════
-     INTERACTIVE JAVASCRIPT ANALYZER LOGIC
+<section style="padding:2.5rem 0;border-top:1px solid #e2e8f0;color:#334155;line-height:1.7;">
+<h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;">Check an Excel workbook before using its results</h2>
+<p>A workbook may contain several sheets, formulas, merged cells, and different kinds of values. The Excel Analyzer gives you an overview of the workbook and highlights selected formula and structure issues. Use it to decide where a closer manual check is needed.</p>
+<h3>How to analyze a workbook</h3>
+<ol style="padding-left:1.5rem;">
+<li>Choose an Excel workbook in XLSX or XLS format. The file picker also accepts XLSM and CSV files.</li>
+<li>Start the analysis and wait for the workbook summary to appear.</li>
+<li>Review the worksheet summary and cell-type breakdown to understand the workbook's contents.</li>
+<li>Open the formula and quality audit to inspect formula errors and merged-cell findings.</li>
+<li>Read the executive report and export the worksheet statistics as CSV if you need a separate copy.</li>
+</ol>
+<h3>What the report checks</h3>
+<ul style="padding-left:1.5rem;">
+<li><strong>Worksheet summary:</strong> provides an overview of the sheets found in the workbook.</li>
+<li><strong>Cell types:</strong> groups the active sheet's cells by the types detected by the analyzer.</li>
+<li><strong>Formula audit:</strong> looks for formula error values in the workbook.</li>
+<li><strong>Merged cells:</strong> reports merged cell ranges that may affect sorting, filtering, or data extraction.</li>
+<li><strong>Workbook score:</strong> starts at 100 and subtracts points when formula errors or merged cells are found. It is a simple warning score, not a full measure of spreadsheet accuracy.</li>
+</ul>
+<h3>Understand formula and structure warnings</h3>
+<p>A formula error can point to a broken reference or a calculation problem, but it may also come from an intentional test or an input that has not been filled in. Open the affected sheet and inspect the formula and its source cells before changing it.</p>
+<p>Merged cells can make a workbook easier to read, especially in titles and report headings. They can also make data harder to sort, filter, or import. A warning does not mean that every merged range is wrong.</p>
+<h3>Important limits</h3>
+<p>The file picker accepts XLSX, XLS, XLSM, and CSV. A CSV file is a flat table and does not contain workbook sheets, formulas, or merged-cell information. The workbook score only reflects the checks described above. It does not verify every formula result, business rule, hidden assumption, or external link.</p>
+<h3>Before you edit the workbook</h3>
+<ul style="padding-left:1.5rem;">
+<li>Keep an unchanged copy of the original workbook.</li>
+<li>Check formula warnings in the spreadsheet app where the workbook is normally used.</li>
+<li>Review merged ranges before importing data into another system.</li>
+<li>Confirm that totals and key figures match the source records.</li>
+</ul>
+<h3>Frequently asked questions</h3>
+<div style="display:flex;flex-direction:column;gap:1rem;">
+<details><summary style="font-weight:700;cursor:pointer;">Can it analyze an XLSM workbook?</summary><p>Yes. The file picker accepts XLSM files as well as XLSX and XLS. Review the output and keep the original file, especially if it contains macros.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Does the analyzer fix formula errors?</summary><p>No. It reports formula error findings so you can inspect and correct them in your spreadsheet application.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Does the quality score prove that my workbook is correct?</summary><p>No. The score is based on formula-error and merged-cell checks. It does not validate every calculation or business rule.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Can I export worksheet statistics?</summary><p>Yes. Use the export option to save the worksheet statistics as a CSV file.</p></details>
+</div></section>
+INTERACTIVE JAVASCRIPT ANALYZER LOGIC
 ═══════════════════════════════════════════════════ -->
 <script>
 (function() {
