@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "JSON Analyzer - Structural Complexity & Key Metrics"
+title: "JSON Analyzer | DataFrog"
 short_name: "JSON Analyzer"
-description: "Analyze JSON document structure locally in browser. Inspect node depth, key frequency, data types, & structural complexity metrics with zero data uploads."
+description: "Analyze JSON structure, nesting depth, value types, key frequency, and selected quality checks in your browser."
 keywords: "JSON Analyzer, Analyze JSON, JSON Analysis, JSON Structure Analyzer, JSON Statistics, JSON Analyzer Online, JSON Data Analyzer, JSON Insights, JSON Structure Analysis"
 category: "Analyze"
 permalink: /analyze/json-analyzer
@@ -390,49 +390,15 @@ author_id: gourav-mishra
 <!-- ═══════════════════════════════════════════════════
      HOW TO USE SECTION
 ═══════════════════════════════════════════════════ -->
-<section style="padding:3rem 0;border-top:1px solid #e2e8f0;"><div style="max-width:900px;margin:0 auto;"><h2 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin-bottom:1.5rem;text-align:center;">Understand the shape and quality of a JSON document</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">When a JSON export is too large to understand by eye, the key questions are how deeply nested it is, what kinds of values it contains, and whether some keys or structures appear unexpectedly often. The analyzer gives you a summary to guide that inspection.</p><div style="display:flex;flex-direction:column;gap:1.25rem;"><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">1. Load the exact JSON document</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Paste the content, select a file, or load the sample. If the document is invalid JSON, correct the syntax first so the analysis describes the data you intend to inspect.</p></div><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">2. Start with the overview</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Review the data-type breakdown and nesting-depth information to understand whether the file is mostly simple values or deeply nested objects and arrays.</p></div><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">3. Investigate unusual patterns</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Look at key frequency and quality recommendations for repeated or unexpected structures. Compare a flagged pattern with real records before deciding it is an error.</p></div><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">4. Choose the right follow-up</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Use the JSON Viewer to explore a particular branch, or the JSON Validator if the file does not parse. Analysis highlights patterns; it does not automatically repair the data or determine your application's rules.</p></div></div><h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.75rem;">How to interpret the metrics</h3><p style="color:#475569;line-height:1.7;">Deep nesting can make a file harder to maintain, but it is not automatically a defect. Frequently repeated keys may be normal for a list of similar records. A useful warning is a reason to inspect the affected structure, not proof that the data is wrong. Judge the summary against the expected shape of your own document.</p><h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Frequently asked questions</h3><div style="display:flex;flex-direction:column;gap:1rem;"><details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does the analyzer validate JSON syntax?</summary><p style="color:#64748b;font-size:.9rem;margin:.75rem 0 0;">Analysis requires parseable JSON. If syntax is the problem, use the JSON Validator to locate the issue before interpreting structural metrics.</p></details><details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does a warning mean the data is incorrect?</summary><p style="color:#64748b;font-size:.9rem;margin:.75rem 0 0;">No. Warnings point to patterns worth checking. Whether a pattern is a problem depends on what the document is supposed to contain.</p></details></div></div></section>
-
-<!-- ═══════════════════════════════════════════════════
-     FREQUENTLY ASKED QUESTIONS
-═══════════════════════════════════════════════════ -->
-<section style="padding: 3rem 0; border-top: 1px solid #e2e8f0;">
-  <div style="max-width: 900px; margin: 0 auto;">
-    <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h2>
-
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">How does the JSON Analyzer differ from the JSON Viewer?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          While the JSON Viewer focuses on tree navigation and path inspection, the JSON Analyzer performs deep statistical profiling, data type distribution analysis, complexity scoring, key frequency tracking, and automated quality auditing.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Is my JSON payload safe during analysis?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes, 100%. All parsing, metric calculations, and quality report generation happen entirely within your local browser memory. Zero data is transmitted to external servers.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">What is the JSON Complexity Score?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          The Complexity Score (1-100) measures dataset structural intricacy based on maximum nesting depth, key cardinality, object/array density, and type heterogeneity.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Can I export the analysis report?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes! Click <strong>Copy Report</strong> to copy the formatted text analysis or click <strong>Download Report</strong> to save it as a text file.
-        </p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════
-     INTERACTIVE JAVASCRIPT ANALYZER LOGIC
+<section style="padding:2.5rem 0;border-top:1px solid #e2e8f0;color:#334155;line-height:1.7;">
+<h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;">Understand the structure of a JSON file</h2>
+<p>JSON can store simple values, lists, and deeply nested objects. When a file becomes large, it can be hard to see how its parts fit together. The JSON Analyzer creates a structural summary so you can review its depth, value types, key patterns, and selected quality checks.</p>
+<h3>How to analyze JSON</h3><ol style="padding-left:1.5rem;"><li>Choose a JSON file or paste valid JSON text into the input area.</li><li>Run the analysis and wait for the summary.</li><li>Check the root type, total keys, nesting depth, and data type breakdown.</li><li>Review key frequency, structural metrics, and quality audit findings.</li><li>Copy or download the generated report if you need to keep the results.</li></ol>
+<h3>What the analyzer measures</h3><ul style="padding-left:1.5rem;"><li><strong>Root type:</strong> shows whether the document starts with an object, array, or primitive value.</li><li><strong>Nesting depth:</strong> reports how deeply objects and arrays are nested.</li><li><strong>Value types:</strong> counts strings, numbers, booleans, and null values.</li><li><strong>Key frequency:</strong> shows which property names appear most often.</li><li><strong>Structural metrics:</strong> counts objects, arrays, empty containers, and other selected details.</li><li><strong>Complexity score:</strong> combines nesting depth, key count, and object and array counts. It is a simple indicator, not a performance test.</li><li><strong>Quality score:</strong> subtracts points for selected patterns such as a high share of null values, deep nesting, and empty containers.</li></ul>
+<h3>Read the findings in context</h3><p>A low score does not automatically mean the JSON is invalid. Empty arrays can be useful placeholders, null values may be allowed, and deep nesting may reflect the source system's design. The score is a set of simple checks, not a formal JSON quality standard.</p><p>Key frequency also needs context. A key that appears many times may be normal when it belongs to every item in an array. A document can be valid JSON and still contain missing fields, unexpected values, or a structure that does not fit the application that will use it.</p>
+<h3>Common JSON syntax problems</h3><p>The analyzer needs valid JSON that can be parsed. Check for missing commas, unclosed quotes, mismatched brackets or braces, and invalid values. JSON does not allow comments or trailing commas. Use true, false, and null in lowercase.</p>
+<h3>Frequently asked questions</h3><div style="display:flex;flex-direction:column;gap:1rem;"><details><summary style="font-weight:700;cursor:pointer;">Does the analyzer change my JSON file?</summary><p>No. It reads the JSON and creates a report. It does not edit the original document.</p></details><details><summary style="font-weight:700;cursor:pointer;">Why does the analyzer show a parsing error?</summary><p>The input may not be valid JSON. Check commas, quotation marks, brackets, braces, and the use of true, false, and null.</p></details><details><summary style="font-weight:700;cursor:pointer;">Does a high quality score mean my JSON is correct?</summary><p>No. The score checks selected structural patterns. It cannot verify facts or prove that the structure meets your application's needs.</p></details><details><summary style="font-weight:700;cursor:pointer;">Can I save the analysis report?</summary><p>Yes. Use the report actions to copy or download the generated text summary.</p></details></div></section>
+INTERACTIVE JAVASCRIPT ANALYZER LOGIC
 ═══════════════════════════════════════════════════ -->
 <script>
 (function() {
