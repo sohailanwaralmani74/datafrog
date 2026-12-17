@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "Analyze Database Online - Privacy-First Schema & Quality Inspector"
+title: "Database Analyzer | DataFrog"
 short_name: "Analyze Database"
-description: "Analyze SQL databases, SQLite files, CSV, & JSON files locally in your browser. Inspect tables, columns, keys, ER diagrams, data quality, & schema issues."
+description: "Inspect SQLite files, SQL scripts, and supported data files. Review tables, columns, relationships, data quality, indexes, and a generated data dictionary."
 keywords: "analyze database, database analyzer, analyze SQL database, database schema analyzer, database analysis tool, database structure analyzer, database health checker, database schema analysis, database data quality analyzer, SQL database analyzer"
 category: "Analyze"
 permalink: /analyze/database-analyzer
@@ -631,12 +631,46 @@ author_id: gourav-mishra
   </div>
 
   <!-- Educational Article -->
-  <article style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:2.5rem 2rem;line-height:1.7;color:#334155;margin-top:2.5rem;"><h2 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin-bottom:1rem;">Check a database structure before a migration or handover</h2><p>Before moving a database, integrating a new data source, or taking over an unfamiliar project, it helps to understand how its tables fit together. Look for missing relationships, inconsistent columns, duplicate-looking records, and areas that may need a closer review before making changes.</p><h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">A practical review process</h3><ol><li>Load the database information or supported export that this page accepts, and confirm you are reviewing the intended dataset.</li><li>Start with the table and column overview. Check key fields, relationships, empty values, repeated records, and any reported warnings.</li><li>Investigate flagged tables in the source database or export. Record which issues are confirmed and which are only possibilities before changing the schema or data.</li></ol><h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">Prioritise findings by impact</h3><p>A table without an obvious relationship may be intentional, and a column with many empty values may be optional. Conversely, a missing key or unexpected duplicate can affect imports and reports. Compare each finding with the application's data rules and ask whether it could cause an actual problem for the work you plan to do.</p><p>A static analysis cannot confirm every behaviour of a live database, execute all queries, or prove that an application will work after a migration. Keep a backup, test planned changes in a safe environment, and verify important relationships against the actual schema and data.</p><h3 style="font-size:1.3rem;font-weight:700;color:#0f172a;margin-top:1.5rem;">Frequently asked questions</h3><div style="display:flex;flex-direction:column;gap:1rem;"><details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does a clean report guarantee the data or query is correct?</summary><p style="color:#64748b;font-size:.9rem;margin:.75rem 0 0;">No. The checks help find likely problems, but you still need to verify results against the requirements of the application and the data itself.</p></details><details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Should I keep an unchanged copy?</summary><p style="color:#64748b;font-size:.9rem;margin:.75rem 0 0;">Yes. Keep the original file or script until the reviewed result has been checked and accepted in the intended workflow.</p></details></div></article>
-
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     JAVASCRIPT CORE ANALYSIS ENGINE & UI RENDERING
+  <article style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:2.5rem 2rem;line-height:1.7;color:#334155;margin-top:2.5rem;">
+<h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;">Review a database structure before making changes</h2>
+<p>A database can contain many tables, columns, keys, and links between records. The Database Analyzer brings these details into one report so you can understand the structure, spot possible design issues, and prepare for a migration or handover.</p>
+<h3>How to analyze a database</h3>
+<ol style="padding-left:1.5rem;">
+<li>Upload a supported database file, SQL script, CSV file, or JSON file. You can also paste a SQL or DDL script into the text area.</li>
+<li>Wait for the analyzer to read the schema and build the table list.</li>
+<li>Open the schema and table views to inspect columns, data types, keys, and available row information.</li>
+<li>Review relationship, data-quality, duplicate, and index findings. Treat inferred relationships as suggestions until you verify them.</li>
+<li>Open the generated data dictionary and export the report or diagram if you need to share the review.</li>
+</ol>
+<h3>What the analyzer can show</h3>
+<ul style="padding-left:1.5rem;">
+<li><strong>Tables and columns:</strong> table names, column names, data types, and available schema details.</li>
+<li><strong>Relationships:</strong> declared foreign-key links and possible relationships inferred from column names or matching patterns.</li>
+<li><strong>Data quality:</strong> selected checks for empty values, duplicate rows, and uniqueness.</li>
+<li><strong>Index review:</strong> possible indexing gaps, including checks related to foreign-key columns.</li>
+<li><strong>Schema design:</strong> selected naming and normalization checks to help you review table structure.</li>
+<li><strong>Data dictionary:</strong> a generated reference for tables and their columns.</li>
+</ul>
+<h3>Declared links and inferred relationships are different</h3>
+<p>A foreign key is a relationship defined in the database schema. An inferred relationship is a possible link suggested by the analyzer. It may help when reviewing a database that has few declared constraints, but it is not proof that two columns should be joined. Confirm candidate links with the database owner and application rules.</p>
+<h3>Supported inputs and limits</h3>
+<p>The file picker accepts SQL, DB, SQLite, CSV, and JSON files. You can also paste SQL or DDL text. SQLite database files can provide schema and table data for inspection. SQL scripts are interpreted to identify supported table and constraint definitions; different SQL dialects and advanced statements may not be understood in full. CSV and JSON inputs are useful for examining data tables, but they do not contain all the schema details of a relational database.</p>
+<h3>Before you act on a finding</h3>
+<ul style="padding-left:1.5rem;">
+<li>Check the original database schema before adding or changing a key.</li>
+<li>Confirm candidate relationships with real application data and business rules.</li>
+<li>Review duplicate and null findings in context. Repeated values may be valid in a column that is not meant to be unique.</li>
+<li>Do not add an index only because a warning appears. Consider query patterns and the database engine first.</li>
+<li>Keep a backup before making changes to a live database.</li>
+</ul>
+<h3>Frequently asked questions</h3>
+<div style="display:flex;flex-direction:column;gap:1rem;">
+<details><summary style="font-weight:700;cursor:pointer;">Can it analyze a SQLite database file?</summary><p>Yes. You can select a DB, SQLite, or SQLite3 file and inspect the schema and available table information.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Can it read a SQL script?</summary><p>Yes. Upload a SQL file or paste SQL and DDL text. The analyzer identifies supported table definitions and schema details, but complex or dialect-specific statements may not be fully interpreted.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Are inferred relationships actual foreign keys?</summary><p>No. Inferred relationships are possible links suggested by the analyzer. Only relationships declared in the database schema are actual foreign-key constraints.</p></details>
+<details><summary style="font-weight:700;cursor:pointer;">Does the analyzer change my database?</summary><p>No. It is a review tool. It displays findings and can export reports, but it does not apply schema changes to your source database.</p></details>
+</div></article>
+JAVASCRIPT CORE ANALYSIS ENGINE & UI RENDERING
 ═══════════════════════════════════════════════════ -->
 <script>
 // Master Normalized Database State Model
