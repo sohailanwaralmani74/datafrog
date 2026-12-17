@@ -1,8 +1,8 @@
 ---
 layout: main
-title: "CSV Analyzer - Free Online Dataset Statistics & Audit"
+title: "CSV Analyzer | DataFrog"
 short_name: "CSV Analyzer"
-description: "Analyze CSV files locally in browser. Inspect column types, calculate summary statistics, detect missing values, & profile data with zero server uploads."
+description: "Analyze a CSV file in your browser. Review column types, missing values, repeated rows, numeric statistics, and export a data profile."
 keywords: "CSV Analyzer, Analyze CSV, CSV File Analyzer, CSV Data Analyzer, CSV Analysis Tool, CSV Statistics, CSV Profiler, Analyze CSV Online"
 category: "Analyze"
 permalink: /analyze/csv-analyzer
@@ -64,34 +64,34 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is my CSV file uploaded to any server for analysis?",
+      "name": "Is my CSV file uploaded for analysis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, 100% private. Your CSV dataset is parsed, profiled, and audited entirely inside your web browser memory using client-side JavaScript. Zero data is sent to external servers."
+        "text": "The page reads and analyzes the CSV text in your browser. It does not send the file contents to a DataFrog analysis server."
       }
     },
     {
       "@type": "Question",
-      "name": "Which column metrics are computed by the CSV Analyzer?",
+      "name": "Can the analyzer find every data problem?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The tool computes data types, unique value counts, missing value percentages, numeric minimum, maximum, mean/average, median, sum, outlier detection, and top frequent values."
+        "text": "No. It checks for selected patterns such as empty cells, blank rows, repeated rows, and column statistics. It cannot know every rule that your data must follow."
       }
     },
     {
       "@type": "Question",
-      "name": "How does the tool detect delimiters and data quality issues?",
+      "name": "Does it detect dates and outliers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The built-in RFC 4180 parser automatically detects delimiters (comma, tab, semicolon, pipe) and checks for duplicate rows, empty columns, whitespace anomalies, and mixed type conflicts."
+        "text": "No separate date type or statistical outlier test is provided. The tool labels columns as Numeric or Text and shows basic numeric summaries."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I export the column profiling statistics?",
+      "name": "Can I export the analysis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! You can copy the generated text report, download the executive summary file, or click 'Export Statistics' to save column-by-column metrics as a CSV file."
+        "text": "Yes. You can copy the report, download it as a text file, or export the column statistics as CSV."
       }
     }
   ]
@@ -281,79 +281,66 @@ author_id: gourav-mishra
 ═══════════════════════════════════════════════════ -->
 <section style="padding: 3rem 0; border-top: 1px solid #e2e8f0;">
   <div style="text-align: center; margin-bottom: 2.5rem;">
-    <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">CSV Analyzer Features</h2>
-    <p style="color: #475569; font-size: 1rem;">Complete spreadsheet statistics, column profiling, and quality auditing</p>
-  </div>
+    <section style="padding:2.5rem 0;border-top:1px solid #e2e8f0;color:#334155;line-height:1.7;">
+  <h2 style="font-size:1.65rem;font-weight:800;color:#0f172a;margin-bottom:.75rem;">Explore a CSV file before you use it</h2>
+  <p>A CSV file can look like a simple table, but blank cells, repeated rows, and unexpected values can cause problems when you import it into another tool. The CSV Analyzer gives you a quick profile of the file so you can see its size, columns, missing values, and common patterns.</p>
+  <p>Load a file or paste CSV text above. The results update as the data changes. Use them as a guide for checking the source file, not as proof that every value is correct.</p>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
-    <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">📊 Column-by-Column Profiling</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Calculates data types, unique values, missing ratios, min, max, mean, median, and sum per column.</p>
-    </div>
-    <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🛡️ Data Quality & Health Grade</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Assigns an overall health score & letter grade (A/B/C/D) based on duplicate rows and missing cell ratios.</p>
-    </div>
-    <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">⚠️ Anomaly & Outlier Spotter</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Detects duplicate rows, empty columns, whitespace anomalies, and numeric statistical outliers.</p>
-    </div>
-    <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">⚡ Auto Delimiter Detection</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Automatically recognizes commas, tabs, semicolons, and pipe delimiters instantly.</p>
-    </div>
-    <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">📊 Exportable Statistics CSV</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Download a ready-to-use CSV file containing column profiling statistics and metric summaries.</p>
-    </div>
-    <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 100% Client-Side Privacy</h3>
-      <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Your CSV dataset stays in your browser memory. Zero files or data are uploaded to servers.</p>
-    </div>
-  </div>
-</section>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">How to analyze a CSV file</h3>
+  <ol style="padding-left:1.5rem;">
+    <li><strong>Add your data.</strong> Drag a CSV file into the upload area, choose a file, paste CSV text, or load the sample dataset.</li>
+    <li><strong>Check the table structure.</strong> Make sure the first row contains the column names and that the values appear under the right headings.</li>
+    <li><strong>Review the summary.</strong> Check the row and column counts, detected separator, missing cells, and repeated rows.</li>
+    <li><strong>Inspect each column.</strong> Review the detected type, number of unique values, missing-value rate, numeric statistics, and most common values.</li>
+    <li><strong>Read the quality checks.</strong> Look at the warnings and compare anything unusual with the original file.</li>
+    <li><strong>Save the report.</strong> Copy or download the text report, or export the column statistics as a separate CSV file.</li>
+  </ol>
 
-<!-- ═══════════════════════════════════════════════════
-     HOW TO USE SECTION
-═══════════════════════════════════════════════════ -->
-<section style="padding:3rem 0;border-top:1px solid #e2e8f0;"><div style="max-width:900px;margin:0 auto;"><h2 style="font-size:1.75rem;font-weight:800;color:#0f172a;margin-bottom:1.5rem;text-align:center;">Check whether a CSV is ready to use</h2><p style="color:#475569;line-height:1.7;margin-bottom:1.25rem;">Before importing a spreadsheet export into another system, you may want to know which columns have missing values, whether values look consistent, and how much variety each column contains. The CSV Analyzer helps you review those patterns before you spend time cleaning the file.</p><div style="display:flex;flex-direction:column;gap:1.25rem;"><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">1. Load the dataset</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Paste CSV text, drop a file, or load the sample. Make sure the first row and delimiter are interpreted as intended; a shifted table can make the statistics misleading.</p></div><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">2. Look for missing or unusual values</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Review missing-value percentages and column summaries. A high number of blanks may be expected for optional fields, but it may signal a problem when the column is required for a later import.</p></div><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">3. Check types and ranges in context</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Use the available unique counts and numeric summaries to spot suspicious values, unexpected variation, or inconsistent entries. Confirm the original rows before deciding a value is wrong.</p></div><div style="background:#fff;padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;"><h3 style="font-size:1.1rem;font-weight:700;color:#0f172a;">4. Fix issues in the right place</h3><p style="color:#475569;font-size:.9rem;line-height:1.6;margin:0;">Treat the analysis as a checklist, not an automatic decision about what to delete. Correct source records in your editor or workflow, then analyse the saved version again.</p></div></div><h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.75rem;">How to interpret the results</h3><p style="color:#475569;line-height:1.7;">A column with many unique values may be an identifier, while a column with only a few distinct values may represent a category or status. Neither is automatically good or bad. A blank percentage also needs context: missing email addresses may be acceptable in one dataset, while missing product IDs may block an import.</p><p style="color:#475569;line-height:1.7;">Use the results to decide what deserves a closer look. Statistical summaries cannot determine your business rules, confirm that every record is accurate, or prove that two similar rows are duplicates.</p><h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Frequently asked questions</h3><div style="display:flex;flex-direction:column;gap:1rem;"><details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does a high missing-value percentage mean the data is bad?</summary><p style="color:#64748b;font-size:.9rem;margin:.75rem 0 0;">Not always. Decide whether a field is required for the intended task, then review the affected rows before changing them.</p></details><details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;"><summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can the analyzer guarantee that my CSV is correct?</summary><p style="color:#64748b;font-size:.9rem;margin:.75rem 0 0;">No. It highlights structural and statistical patterns, but only your data rules and source records can determine whether a value is correct.</p></details></div></div></section>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">What the column statistics tell you</h3>
+  <ul style="padding-left:1.5rem;">
+    <li><strong>Detected type:</strong> a column is labeled Numeric when more than 80% of its non-empty values can be read as numbers. Other columns are labeled Text. Dates are not given a separate date type.</li>
+    <li><strong>Unique values:</strong> the number of different non-empty values in the column.</li>
+    <li><strong>Missing values:</strong> the number and percentage of empty cells in that column.</li>
+    <li><strong>Minimum and maximum:</strong> the smallest and largest numeric values in a Numeric column.</li>
+    <li><strong>Mean and median:</strong> two ways to describe the middle of the numeric values. The mean is the average; the median is the middle value after sorting.</li>
+    <li><strong>Sum:</strong> the total of the numeric values in that column.</li>
+    <li><strong>Common values:</strong> up to three values that appear most often in the column.</li>
+  </ul>
 
-<!-- ═══════════════════════════════════════════════════
-     FREQUENTLY ASKED QUESTIONS
-═══════════════════════════════════════════════════ -->
-<section style="padding: 3rem 0; border-top: 1px solid #e2e8f0;">
-  <div style="max-width: 900px; margin: 0 auto;">
-    <h2 style="font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h2>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Missing cells, blank rows, and repeated records</h3>
+  <p>The analyzer counts empty cells and completely blank rows. It also checks for rows with the same sequence of values. A repeated row may be an accidental copy, but it can also be valid data. Review the original records before removing anything.</p>
+  <p>The quality score is a simple rule-based indicator. It starts at 100 and subtracts points when the missing-cell rate is above 10%, when repeated rows are found, or when fully blank rows are present. It is not a full data-quality standard and does not check whether values follow your business rules.</p>
 
-    <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Is my CSV file uploaded to any server for analysis?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          No, 100% private. Your CSV dataset is parsed, profiled, and audited entirely inside your web browser memory using client-side JavaScript. Zero data is sent to external servers.
-        </p>
-      </details>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">How separator detection works</h3>
+  <p>The tool checks the opening lines of the text and chooses the separator that appears most often: comma, tab, semicolon, or pipe. If your file uses a different format, or the separator appears inside quoted values, check the displayed table carefully. A wrong separator can shift values into the wrong columns.</p>
 
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Which column metrics are computed by the CSV Analyzer?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          The tool computes data types, unique value counts, missing value percentages, numeric minimum, maximum, mean/average, median, sum, outlier detection, and top frequent values.
-        </p>
-      </details>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Use the results with care</h3>
+  <ul style="padding-left:1.5rem;">
+    <li>A high number of unique values is normal for IDs, names, and timestamps.</li>
+    <li>Missing values are only a problem when the field is needed for your task.</li>
+    <li>Numeric-looking codes may be IDs, not amounts. Do not treat their averages or sums as meaningful.</li>
+    <li>Repeated rows are not always errors. Some datasets contain valid repeated events.</li>
+    <li>The analyzer reports patterns. It does not edit or clean the original CSV file.</li>
+  </ul>
 
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">How does the tool detect delimiters and data quality issues?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          The built-in RFC 4180 parser automatically detects delimiters (comma, tab, semicolon, pipe) and checks for duplicate rows, empty columns, whitespace anomalies, and mixed type conflicts.
-        </p>
-      </details>
-
-      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; cursor: pointer;">
-        <summary style="font-weight: 700; font-size: 1rem; color: #0f172a;">Can I export the column profiling statistics?</summary>
-        <p style="margin-top: 0.65rem; color: #475569; line-height: 1.5; font-size: 0.9rem;">
-          Yes! You can copy the generated text report, download the executive summary file, or click <strong>Export Stats CSV</strong> to save column-by-column metrics as a CSV file.
-        </p>
-      </details>
-    </div>
+  <h3 style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">Frequently asked questions</h3>
+  <div style="display:flex;flex-direction:column;gap:1rem;">
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+      <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Is my CSV file uploaded for analysis?</summary>
+      <p style="margin:.75rem 0 0;">The page reads and analyzes the CSV text in your browser. It does not send the file contents to a DataFrog analysis server.</p>
+    </details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+      <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can the analyzer find every data problem?</summary>
+      <p style="margin:.75rem 0 0;">No. It checks for selected patterns such as empty cells, blank rows, repeated rows, and column statistics. It cannot know every rule that your data must follow.</p>
+    </details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+      <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Does it detect dates and outliers?</summary>
+      <p style="margin:.75rem 0 0;">No separate date type or statistical outlier test is provided. The tool labels columns as Numeric or Text and shows basic numeric summaries.</p>
+    </details>
+    <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;">
+      <summary style="font-weight:700;color:#0f172a;cursor:pointer;">Can I export the analysis?</summary>
+      <p style="margin:.75rem 0 0;">Yes. You can copy the report, download it as a text file, or export the column statistics as CSV.</p>
+    </details>
   </div>
 </section>
 
