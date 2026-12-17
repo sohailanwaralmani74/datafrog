@@ -2,7 +2,7 @@
 layout: main
 title: "Text Compare - Compare Text Files & Code Difference"
 short_name: "Text Compare"
-description: "Compare text documents side-by-side locally in browser. Find line differences, character changes, & inline diff highlights with 100% complete privacy."
+description: "Compare two text documents or code snippets side by side. Find added, removed, and changed lines, then inspect highlighted differences before using the revised text."
 keywords: "compare text, text to text comparison, compare text online, compare two texts, diff online, text diff, check diff online, diff between text, diff checker online"
 category: "Compare"
 permalink: /compare/text-compare
@@ -74,7 +74,7 @@ permalink: /compare/text-compare
       "name": "Is my text data safe during comparison?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100% private. All text comparisons, diff highlights, case options, and report generation run exclusively inside your browser memory. Zero data is sent to external servers."
+        "text": "Text comparison and report generation run in your browser. The text you enter is not uploaded to a DataFrog comparison server; the page may still load normal website resources."
       }
     },
     {
@@ -227,7 +227,7 @@ permalink: /compare/text-compare
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Ignore trailing spaces, indentation changes, or uppercase/lowercase variations.</p>
     </div>
     <div style="background: #ffffff; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;">
-      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 100% Client-Side Privacy</h3>
+      <h3 style="font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem;">🔒 Browser-Based Text Comparison</h3>
       <p style="color: #475569; font-size: 0.875rem; line-height: 1.5;">Text processing runs entirely inside local browser RAM. Zero text is uploaded to servers.</p>
     </div>
   </div>
@@ -245,7 +245,7 @@ permalink: /compare/text-compare
   <div style="max-width: 900px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">Compare Text Online & Code</h2>
     <p style="color: #475569; font-size: 0.95rem; line-height: 1.6; margin: 0;">
-      Our <strong>Compare Text</strong> utility allows software developers, writers, and compliance auditors to <strong>compare text</strong>, source code files, Markdown drafts, or unformatted text blocks with 100% browser-side privacy. For an in-depth technical analysis of text diff algorithms and comparison workflows, read our comprehensive <a href="/blog/compare-text-guide" style="color: #2563eb; text-decoration: underline; font-weight: 600;">Compare Text Online Guide</a>.
+      Our <strong>Compare Text</strong> utility allows software developers, writers, and compliance auditors to <strong>compare text</strong>, source code files, Markdown drafts, or unformatted text blocks with browser-based text comparison. For an in-depth technical analysis of text diff algorithms and comparison workflows, read our comprehensive <a href="/blog/compare-text-guide" style="color: #2563eb; text-decoration: underline; font-weight: 600;">Compare Text Online Guide</a>.
     </p>
   </div>
 </section>
@@ -332,7 +332,7 @@ Supported Categories:
 - Compare
 - Reports
 
-Privacy Guarantee: All processing happens 100% locally in your browser RAM.`;
+Processing: Text comparison runs in your browser.`;
 
   // Drag & Drop
   dropZone.addEventListener('click', () => fileOrigInput.click());
@@ -492,7 +492,7 @@ Privacy Guarantee: All processing happens 100% locally in your browser RAM.`;
     const dateStr = new Date().toISOString().split('T')[0];
     currentReportText = `==================================================
 DATAFROG.TOOLS — TEXT COMPARISON REPORT
-Generated: ${dateStr} | Privacy: 100% Browser Local
+Generated: ${dateStr} | Processing: Browser-Based
 ==================================================
 
 SUMMARY STATISTICS:
