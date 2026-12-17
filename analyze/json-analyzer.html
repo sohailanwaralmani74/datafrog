@@ -64,34 +64,34 @@ author_id: gourav-mishra
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How does the JSON Analyzer differ from the JSON Viewer?",
+      "name": "Does the analyzer change my JSON file?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "While the JSON Viewer focuses on tree navigation and path inspection, the JSON Analyzer performs deep statistical profiling, data type distribution analysis, complexity scoring, key frequency tracking, and automated quality auditing."
+        "text": "No. It reads the JSON and creates a report. It does not edit the original document."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my JSON payload safe during analysis?",
+      "name": "Why does the analyzer show a parsing error?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100%. All parsing, metric calculations, and quality report generation happen entirely within your local browser memory. Zero data is transmitted to external servers."
+        "text": "The input may not be valid JSON. Check commas, quotation marks, brackets, braces, and the use of true, false, and null."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the JSON Complexity Score?",
+      "name": "Does a high quality score mean my JSON is correct?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Complexity Score (1-100) measures dataset structural intricacy based on maximum nesting depth, key cardinality, object/array density, and type heterogeneity."
+        "text": "No. The score checks selected structural patterns. It cannot verify facts or prove that the structure meets your application's needs."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I export the analysis report?",
+      "name": "Can I save the analysis report?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! Click 'Copy Report' to copy the formatted text analysis or click 'Download Report' to save it as a text file."
+        "text": "Yes. Use the report actions to copy or download the generated text summary."
       }
     }
   ]
