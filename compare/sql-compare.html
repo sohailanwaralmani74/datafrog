@@ -54,7 +54,7 @@ permalink: /compare/sql-compare
       "name": "Is my SQL code sent to any server for comparison?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All SQL parsing, comment stripping, diff calculation, and visual rendering happen 100% locally inside your web browser using client-side JavaScript. Your code and database structures remain private."
+        "text": "SQL text comparison and formatting options run in your browser. The scripts you paste are not uploaded to a DataFrog comparison server; the page may still load normal website resources."
       }
     },
     {
@@ -236,7 +236,7 @@ permalink: /compare/sql-compare
     Unlike generic text diff tools, an intelligent SQL compare tool offers options to strip comments, ignore keyword capitalization differences, collapse extra whitespace, and bypass statement ordering mismatches. This allows developers to focus on actual structural and logic changes rather than superficial formatting edits.
   </p>
   <p style="color:#475569;font-size:1rem;line-height:1.7;max-width:860px;">
-    By running completely inside your browser, SQL Compare ensures that your sensitive database schemas, query logic, and table definitions remain 100% private and never touch third-party servers.
+    SQL comparison runs in your browser. The text you paste is not uploaded to a DataFrog comparison server. This page compares script text and formatting; it does not connect to a database or prove that two queries behave the same way.
   </p>
 </section>
 
@@ -301,8 +301,8 @@ permalink: /compare/sql-compare
     </div>
     <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.5rem;">
       <div style="font-size:1.75rem;margin-bottom:0.6rem;">🔒</div>
-      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Zero Cloud Transfers</h3>
-      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">100% in-browser processing. Your database schemas and sensitive queries are never stored or transmitted.</p>
+      <h3 style="font-size:1.05rem;font-weight:700;color:#0f172a;margin-bottom:0.4rem;">Browser-Based Comparison</h3>
+      <p style="color:#475569;font-size:0.875rem;line-height:1.55;margin:0;">SQL text is compared in your browser and is not uploaded to a DataFrog comparison server. The page may still load normal website resources.</p>
     </div>
   </div>
 </section>
@@ -360,7 +360,7 @@ permalink: /compare/sql-compare
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">Is my SQL code sent to any server for comparison?</summary>
-      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">No. All diff processing happens 100% locally in your web browser. Your code and database structures remain private.</p>
+      <p style="margin-top:0.75rem;color:#475569;line-height:1.6;font-size:0.9rem;">SQL diff processing happens in your browser. The pasted text is not uploaded to a DataFrog comparison server; normal website resources may still load.</p>
     </details>
     <details style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;cursor:pointer;">
       <summary style="font-weight:700;font-size:1rem;color:#0f172a;">What export formats are available for comparison reports?</summary>
@@ -372,7 +372,7 @@ permalink: /compare/sql-compare
 <section style="margin-top:2.5rem;background:#0f172a;color:#fff;border-radius:16px;padding:2.5rem;text-align:center;">
   <span style="font-size:2.5rem;display:block;margin-bottom:0.5rem;">⚡</span>
   <h2 style="font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.75rem;">Compare Your SQL Scripts Now</h2>
-  <p style="color:#94a3b8;font-size:1.05rem;max-width:600px;margin:0 auto 1.75rem;line-height:1.6;">Paste your SQL scripts and pinpoint every schema change, query edit, and DDL modification in seconds — with complete privacy.</p>
+  <p style="color:#94a3b8;font-size:1.05rem;max-width:600px;margin:0 auto 1.75rem;line-height:1.6;">Paste your SQL scripts and pinpoint every schema change, query edit, and DDL modification in seconds — with browser-based comparison.</p>
   <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
     <a href="#sql-left" style="padding:0.85rem 1.75rem;background:#16a34a;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;font-size:0.95rem;">⚡ Start SQL Compare</a>
     <a href="/compare/text-compare" style="padding:0.85rem 1.75rem;background:rgba(255,255,255,0.1);color:#fff;font-weight:600;border-radius:8px;text-decoration:none;font-size:0.95rem;border:1px solid rgba(255,255,255,0.2);">⚖️ Text Compare</a>
