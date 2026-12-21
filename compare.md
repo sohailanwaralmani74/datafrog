@@ -74,6 +74,14 @@ category_name: "Compare"
         <summary style="font-weight: 600; color: #0f172a;">What are Compare Tools?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Compare tools compute differences, line-by-line deltas, and matching rows between datasets in browser memory.</p>
       </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Which comparison tool should I choose?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Choose the tool that matches your file type. Text Compare is suited to text changes, while JSON, CSV, XML, Excel, and YAML comparison tools are designed for their corresponding formats.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Does a comparison tool merge the two files?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">A comparison highlights differences between inputs. Do not assume it merges files or resolves conflicts unless the individual tool page explicitly lists those features.</p>
+      </details>
     </div>
   </section>
 
