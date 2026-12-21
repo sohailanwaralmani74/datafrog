@@ -75,6 +75,14 @@ category_name: "Inspect"
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Inspect tools allow you to explore, parse, decode, and view raw dataset structures locally in your web browser.</p>
       </details>
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Can an inspection tool change my source file?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Inspection tools are intended to help you view and explore data. Check the individual tool page for its available actions and whether it offers any export or editing features.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Can viewing a file confirm that it is valid?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">No. A viewer helps you examine content, but use a suitable validator to check syntax or supported structural rules.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
         <summary style="font-weight: 600; color: #0f172a;">Is my inspected data secure?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Yes. Inspection runs 100% locally in your client browser memory. The selected file is processed in your browser rather than uploaded to a DataFrog file-processing server.</p>
       </details>
