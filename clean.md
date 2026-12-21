@@ -1,7 +1,7 @@
 ---
 layout: main
 title: "Clean Tools - Data Deduplication & Standardization | DataFrog"
-description: "Free browser-based data cleaning tools. Remove Excel duplicates, clean CSV records, normalize text, and remove repeats with 100% total local data privacy."
+description: "Free browser-based data cleaning tools. Remove Excel duplicates, clean CSV records, normalize text, and remove repeats with browser-based processing."
 permalink: /clean/
 is_category: true
 category_name: "Clean"
@@ -14,7 +14,7 @@ category_name: "Clean"
     <span style="font-size: 3rem; display: block; margin-bottom: 0.5rem;">🧹</span>
     <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Clean Tools</h1>
     <p style="color: #475569; font-size: 1.1rem; max-width: 720px; margin: 0 auto 1.5rem; line-height: 1.6;">
-      Data deduplication, text normalization, whitespace trimming, casing standardization, and spreadsheet cleaning tools — processed 100% locally in your browser.
+      Data deduplication, text normalization, whitespace trimming, casing standardization, and spreadsheet cleaning tools — processed in your browser.
     </p>
 
     <!-- Search within Category -->
