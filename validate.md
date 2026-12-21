@@ -1,7 +1,7 @@
 ---
 layout: main
 title: "Validate Tools - Syntax, Schema & Data Audit | DataFrog"
-description: "Free browser-based data validation tools. Validate JSON, CSV, XML, & YAML syntax against schemas locally in web browser with zero server data uploads."
+description: "Free browser-based data validation tools. Check JSON, CSV, XML, YAML, and spreadsheet files with browser-based validation tools."
 permalink: /validate/
 is_category: true
 category_name: "Validate"
@@ -14,7 +14,7 @@ category_name: "Validate"
     <span style="font-size: 3rem; display: block; margin-bottom: 0.5rem;">✅</span>
     <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Validate Tools</h1>
     <p style="color: #475569; font-size: 1.1rem; max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.6;">
-      Schema validation, syntax checkers, data type assertion, null/boundary checks, and format compliance tools — processed 100% locally in your browser.
+      Check file syntax and structure, and use schema validation where a tool supports it. The tools run in your browser.
     </p>
 
     <!-- Search within Category -->
@@ -66,7 +66,7 @@ category_name: "Validate"
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
         <summary style="font-weight: 600; color: #0f172a;">What are Validate Tools?</summary>
-        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Validate tools verify dataset compliance, schema structures, and type assertions locally in browser RAM.</p>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Validation tools check supported file formats for syntax and structural problems. Some tools also check data against a schema.</p>
       </details>
     </div>
   </section>
