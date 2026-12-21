@@ -1,7 +1,7 @@
 ---
 layout: main
 title: "Generate Tools - Fast Browser-Based Generators | DataFrog"
-description: "Free browser-based generators for UUIDs, random strings, passwords, tokens, hashes, keys, and other useful values. Generate results directly in your browser."
+description: "Free browser-based generators for UUIDs, ULIDs, Nano IDs, Snowflake IDs, and MongoDB ObjectIds. Create identifiers directly in your browser."
 permalink: /generate/
 is_category: true
 category_name: "Generate"
@@ -62,10 +62,10 @@ category_name: "Generate"
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
         <summary style="font-weight: 600; color: #0f172a;">What are Generate Tools?</summary>
-        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">Generate tools create useful values such as identifiers, random strings, passwords, tokens, hashes, and other generated data according to the selected options.</p>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">Generate tools create identifiers in formats such as UUID, ULID, Nano ID, Snowflake ID, and MongoDB ObjectId. Each format has its own structure and use cases.</p>
       </details>
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
-        <summary style="font-weight: 600; color: #0f172a;">Are generated values created in my browser?</summary>
+        <summary style="font-weight: 600; color: #0f172a;">Are identifiers generated in my browser?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">Generators are designed to create suitable values locally in the browser. Each generator should document any important limitations or security considerations.</p>
       </details>
     </div>
