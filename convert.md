@@ -61,7 +61,13 @@ category_name: "Convert"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">Choose the right file conversion</h2>
+    <p style="color: #475569; line-height: 1.7;">Convert a file when the application or service you need to use expects a different format. CSV is useful for simple tables, JSON is common for application data, XML is used for structured documents, and Excel workbooks can hold multiple sheets and spreadsheet-specific features. The best output format depends on how the receiving application will use the data.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">Before converting, check whether the source contains multiple sheets, nested records, formulas, formatting, or fields that may not fit the target format. Some conversions cannot preserve every feature of the original. Review the output before relying on it. If you only need to examine a file, use <a href="/inspect/" style="color:#2563eb;">inspection tools</a>; if you need to check its structure, use <a href="/validate/" style="color:#2563eb;">validation tools</a>.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Data Conversion Guide &amp; FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
