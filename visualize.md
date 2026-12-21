@@ -74,6 +74,14 @@ category_name: "Visualize"
         <summary style="font-weight: 600; color: #0f172a;">What are Visualize Tools?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Visualization tools turn supported data into visual summaries or easier-to-explore views. Available features depend on the individual tool.</p>
       </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Does a correlation heatmap show cause and effect?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">No. Correlation shows how numeric values move in relation to each other. It does not prove that one value causes another to change.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Why might a visualization look different from my source table?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Visual tools may summarize, group, or select supported values to create a view. Check the tool's description and compare the visual output with the original data before drawing conclusions.</p>
+      </details>
     </div>
   </section>
 
