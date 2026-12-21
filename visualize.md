@@ -1,7 +1,7 @@
 ---
 layout: main
 title: "Visualize Tools - Interactive Charts & Heatmaps | DataFrog"
-description: "Free browser-based data visualization tools. Create charts, flowcharts, correlation heatmaps, & word clouds from CSV & JSON data 100% locally in browser."
+description: "Free browser-based data visualization tools for exploring supported CSV, JSON, Excel, XML, and YAML data, including heatmaps and word clouds."
 permalink: /visualize/
 is_category: true
 category_name: "Visualize"
@@ -14,7 +14,7 @@ category_name: "Visualize"
     <span style="font-size: 3rem; display: block; margin-bottom: 0.5rem;">📈</span>
     <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Visualize Tools</h1>
     <p style="color: #475569; font-size: 1.1rem; max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.6;">
-      Chart generators, visual plotters, graph drawers, hierarchy mappers, and interactive data visualization engines — processed 100% locally in your browser.
+      Explore supported data with visual tools such as correlation heatmaps, word clouds, and structured-data viewers. Processing takes place in your browser.
     </p>
 
     <!-- Search within Category -->
@@ -66,7 +66,7 @@ category_name: "Visualize"
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
         <summary style="font-weight: 600; color: #0f172a;">What are Visualize Tools?</summary>
-        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Visualize tools render interactive charts, graphs, and visual mappings directly inside client HTML/JS.</p>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Visualization tools turn supported data into visual summaries or easier-to-explore views. Available features depend on the individual tool.</p>
       </details>
     </div>
   </section>
