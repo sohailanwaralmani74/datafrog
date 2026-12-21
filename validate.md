@@ -74,6 +74,14 @@ category_name: "Validate"
         <summary style="font-weight: 600; color: #0f172a;">What are Validate Tools?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Validation tools check supported file formats for syntax and structural problems. Some tools also check data against a schema.</p>
       </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Does a valid file mean the data is correct?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">No. Validation can check syntax and supported structure, but it cannot know whether every value is factually correct or appropriate for your use case.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">What is the difference between a JSON validator and a JSON Schema validator?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">A JSON syntax validator checks whether the text is valid JSON. A JSON Schema validator also checks the data against a schema that defines expected fields, types, and rules.</p>
+      </details>
     </div>
   </section>
 
