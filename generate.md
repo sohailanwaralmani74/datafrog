@@ -57,7 +57,13 @@ category_name: "Generate"
     </div>
   </section>
 
-  <section style="max-width: 850px; margin: 0 auto;">
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">Which identifier format should you generate?</h2>
+    <p style="color: #475569; line-height: 1.7;">Different systems expect different identifier formats. UUIDs are widely used as general-purpose identifiers; ULIDs are designed to be sortable by time; Nano IDs offer shorter, customizable identifiers; Snowflake-style IDs are commonly used in distributed systems; and MongoDB ObjectIds are designed for MongoDB documents. Check the requirements of the system that will store or read the value before choosing a format.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">A generated identifier is not automatically a password, access token, or proof of security. Do not use a value for authentication unless the generator and its randomness properties are explicitly suitable for that purpose. Open the individual generator page for its available options and limits.</p>
+  </section>
+
+<section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Generate Tools FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
