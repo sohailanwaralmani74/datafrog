@@ -93,7 +93,7 @@ is_homepage: true
     <!-- 1. LATEST TOOLS (On Left Column) -->
     <section id="latest-tools">
       <div style="margin-bottom: 1.25rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 0.2rem;">Latest Tools</h2>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 0.2rem;">Quick Access Tools</h2>
         <p style="color: #475569; font-size: 0.875rem;">A few useful tools to get started</p>
       </div>
 
@@ -165,7 +165,7 @@ is_homepage: true
   ═══════════════════════════════════════════════════ -->
   <div class="home-column" style="display: flex; flex-direction: column; gap: 2.5rem; min-width: 0; width: 100%; box-sizing: border-box;">
 
-    <!-- TOOL CATEGORIES (6 Category Boxes Grid) -->
+    <!-- TOOL CATEGORIES GRID -->
     <section id="categories-sidebar">
       <div style="margin-bottom: 1.25rem; border-bottom: 2px solid #2563eb; padding-bottom: 0.5rem;">
         <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 0.2rem;">Find the Right Tool for Your Task</h2>
@@ -174,7 +174,7 @@ is_homepage: true
 
       <div class="home-category-grid">
         <!-- Convert --> 
-         {% assign inspect_tools = site.data.converters %}
+         {% assign converter_tools = site.data.converters %}
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.5rem 1.75rem; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03); width: 100%; box-sizing: border-box;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
             <div style="display: flex; align-items: center; gap: 0.6rem;">
@@ -182,14 +182,14 @@ is_homepage: true
               <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0; color: #0f172a;">Convert</h3>
             </div>
             <span style="font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.65rem; background: #eff6ff; color: #2563eb; border-radius: 9999px;">
-              {{ inspect_tools.size | default: 0 }} Tools
+              {{ converter_tools.size | default: 0 }} Tools
             </span>
           </div>
           <p style="color: #475569; font-size: 0.925rem; line-height: 1.6; margin-bottom: 1.25rem;">
-            Explore our file format converters and find the right tool for any conversion. Turn Excel spreadsheets into PDFs, transform XML into DOM structures, and more. With a wide range of converters available, you can easily switch between the formats you need. Fast, accurate, and simple to use.          </p>
+            Convert supported files when another application needs a different format. Browse tools for spreadsheets, structured data, documents, and financial data files. Check each converter page for supported inputs, outputs, and any format limitations.          </p>
           <div style="text-align: right;">
             <a href="/convert/" style="display: inline-block; padding: 0.55rem 1.25rem; background: #0f172a; color: #ffffff; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.875rem;">
-              Check More Converters →
+              Browse Converters →
             </a>
           </div>
         </div>         
