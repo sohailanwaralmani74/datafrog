@@ -60,7 +60,13 @@ category_name: "Compare"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">How to compare two files</h2>
+    <p style="color: #475569; line-height: 1.7;">Use a comparison tool when you have two versions of a file and need to see what changed. A text comparison is useful for line-level edits, while a format-aware comparison can make it easier to review changes in rows, fields, or structured values. Choose the tool that matches the file type and the kind of difference you need to inspect.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">A reported difference does not always mean the data behaves differently: these tools compare content and structure, not the real-world meaning of every value. For example, SQL text comparison does not run queries against a database. If you need to check one file on its own, use <a href="/validate/" style="color:#2563eb;">validation tools</a>; if you need to inspect its contents, see <a href="/inspect/" style="color:#2563eb;">inspection tools</a>.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Comparison FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
