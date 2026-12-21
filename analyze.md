@@ -74,6 +74,14 @@ category_name: "Analyze"
         <summary style="font-weight: 600; color: #0f172a;">What are Analyze Tools?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Analyze tools compute data summaries, distributions, statistics, and column metrics locally in your web browser.</p>
       </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Can analysis tools fix problems in my file?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Analysis tools help identify patterns and possible issues. Use a cleaning tool when you want to remove duplicates or change supported content, then check the result.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Do analysis results prove that my data is correct?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">No. Summary statistics and profiles describe the data, but they cannot confirm that every value is accurate or meaningful. Review important findings against the source and your business rules.</p>
+      </details>
     </div>
   </section>
 
