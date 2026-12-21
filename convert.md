@@ -86,7 +86,7 @@ category_name: "Convert"
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem 1.25rem; cursor: pointer;">
         <summary style="font-weight: 700; color: #0f172a;">Is my data private during file conversion?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">
-          Yes, 100% private. All conversions execute strictly inside your web browser sandbox using client-side Web APIs and JavaScript libraries (such as SheetJS, pdfmake, and DOMParser). No files or data bytes are ever uploaded to any server.
+          The conversion tools process selected file contents in your browser rather than uploading them to a DataFrog file-processing server. Your browser still makes normal requests to load the site and any required resources.
         </p>
       </details>
     </div>
