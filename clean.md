@@ -60,7 +60,13 @@ category_name: "Clean"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">When should you clean a data file?</h2>
+    <p style="color: #475569; line-height: 1.7;">Clean a file when repeated rows, extra spaces, inconsistent text, or unnecessary content make it harder to use. Cleaning before analysis or import can make records easier to search, compare, and work with. Keep an unchanged copy of important source data so you can check the original if a change has an unexpected result.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">Choose a duplicate remover when repeated records are the problem, or a compressor when you want to reduce the size of a supported file. Anonymization and masking are different from secure deletion and do not guarantee that a dataset is anonymous. After cleaning, use <a href="/validate/" style="color:#2563eb;">validation tools</a> to check supported syntax and structure, or <a href="/compare/" style="color:#2563eb;">compare tools</a> to review differences between versions.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Data Cleaning FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
