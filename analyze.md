@@ -60,7 +60,13 @@ category_name: "Analyze"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">What can data analysis tell you?</h2>
+    <p style="color: #475569; line-height: 1.7;">Analysis helps you understand what is inside a dataset before you use it in a report, import it into another system, or make a decision. A summary can show the number of records, empty cells, repeated values, common values, and the range of numeric data. Column profiles can also reveal mixed formats or values that may need attention.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">Start with a general profile when you are unfamiliar with a file. Choose a format-specific analyzer when you need details about JSON, CSV, XML, Excel, or a database. If your main goal is to correct problems rather than understand them, continue with <a href="/clean/" style="color:#2563eb;">data cleaning tools</a>; to check whether a file follows expected rules, use <a href="/validate/" style="color:#2563eb;">validation tools</a>.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Data Analysis FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
