@@ -60,7 +60,13 @@ category_name: "Inspect"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">Inspect a file before changing it</h2>
+    <p style="color: #475569; line-height: 1.7;">Inspection is a useful first step when you receive a file and are not sure how its data is arranged. Viewers can help you browse records, expand nested values, review spreadsheet sheets, or examine file details without editing the source. Decoders and format viewers are useful when data is difficult to read in its raw form.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">Choose a viewer that matches your file type, then use its search or navigation features to locate the information you need. Inspection does not necessarily prove that a file is valid or safe. For syntax checks, use <a href="/validate/" style="color:#2563eb;">validation tools</a>; to change supported content, explore <a href="/clean/" style="color:#2563eb;">cleaning tools</a>.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Inspect Tools FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
