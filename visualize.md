@@ -60,7 +60,13 @@ category_name: "Visualize"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">Turn data into a view that is easier to understand</h2>
+    <p style="color: #475569; line-height: 1.7;">A visual summary can make patterns easier to spot than a long list of rows or values. Use a word cloud to see which terms appear often in text, or a correlation heatmap to explore relationships between numeric columns. Structured-data viewers help you navigate nested JSON, XML, or YAML without reading every line manually.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">Visual patterns are a starting point for investigation, not proof of cause or a substitute for checking the underlying data. For example, correlation does not establish that one variable causes another. If you need numeric summaries, visit <a href="/analyze/" style="color:#2563eb;">analysis tools</a>; if you need to check file structure, visit <a href="/validate/" style="color:#2563eb;">validation tools</a>.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Visualization FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
