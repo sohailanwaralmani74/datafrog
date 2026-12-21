@@ -74,6 +74,11 @@ category_name: "Generate"
         <summary style="font-weight: 600; color: #0f172a;">Are identifiers generated in my browser?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">Generators are designed to create suitable values locally in the browser. Each generator should document any important limitations or security considerations.</p>
       </details>
+
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Are UUIDs, ULIDs, and Nano IDs interchangeable?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">They are all identifier formats, but they have different lengths, structures, and properties. Use the format required by your application rather than swapping them without checking compatibility.</p>
+      </details>
     </div>
   </section>
 
