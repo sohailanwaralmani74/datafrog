@@ -14,7 +14,7 @@ category_name: "Analyze"
     <span style="font-size: 3rem; display: block; margin-bottom: 0.5rem;">📊</span>
     <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Analyze Tools</h1>
     <p style="color: #475569; font-size: 1.1rem; max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.6;">
-      Statistical summaries, dataset profiling, field frequency distributions, column metrics, and pattern analyzers — processed 100% locally in your browser.
+      Statistical summaries, dataset profiling, field frequency distributions, column metrics, and pattern analyzers — processed in your browser.
     </p>
 
     <!-- Search within Category -->
@@ -62,7 +62,7 @@ category_name: "Analyze"
 
   <!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
-    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Analyzation FAQ</h2>
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Data Analysis FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
         <summary style="font-weight: 600; color: #0f172a;">What are Analyze Tools?</summary>
