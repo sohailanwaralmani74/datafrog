@@ -74,6 +74,14 @@ category_name: "Clean"
         <summary style="font-weight: 600; color: #0f172a;">What are Data Cleaning Tools?</summary>
         <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Data cleaning tools remove duplicate records, trim whitespace, normalize text encodings, and sanitize spreadsheet datasets locally in your browser memory.</p>
       </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Should I keep a copy of the original file?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Yes. Keep an unchanged copy before removing rows, masking values, or compressing a file so you can compare the result with the source.</p>
+      </details>
+      <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
+        <summary style="font-weight: 600; color: #0f172a;">Does anonymizing data guarantee that people cannot be identified?</summary>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">No. Masking or replacing common identifiers may reduce exposure, but other details can still identify someone. Review the output and do not treat automated anonymization as a legal compliance guarantee.</p>
+      </details>
     </div>
   </section>
 
