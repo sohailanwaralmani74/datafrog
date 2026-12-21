@@ -1,7 +1,7 @@
 ---
 layout: main
 title: "Inspect Tools - Explore Files, Schemas & Metadata | DataFrog"
-description: "Free browser-based data inspection tools. Open, view, & inspect CSV, JSON, Excel, SQLite, Metadata, & GeoJSON files locally with 100% complete privacy."
+description: "Free browser-based data inspection tools. Open, view, & inspect CSV, JSON, Excel, SQLite, Metadata, & GeoJSON files locally with browser-based processing."
 permalink: /inspect/
 is_category: true
 category_name: "Inspect"
@@ -70,7 +70,7 @@ category_name: "Inspect"
       </details>
       <details style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; cursor: pointer;">
         <summary style="font-weight: 600; color: #0f172a;">Is my inspected data secure?</summary>
-        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Yes. Inspection runs 100% locally in your client browser memory. Nothing is sent to external servers.</p>
+        <p style="margin-top: 0.5rem; color: #475569; font-size: 0.95rem;">Yes. Inspection runs 100% locally in your client browser memory. The selected file is processed in your browser rather than uploaded to a DataFrog file-processing server.</p>
       </details>
     </div>
   </section>
