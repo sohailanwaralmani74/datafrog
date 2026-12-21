@@ -60,7 +60,13 @@ category_name: "Validate"
     </div>
   </section>
 
-  <!-- Category FAQ -->
+    <section style="max-width: 950px; margin: 0 auto 3rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;">
+    <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 0 0 .75rem;">Syntax checks and schema validation are not the same</h2>
+    <p style="color: #475569; line-height: 1.7;">A syntax check asks whether a file follows the rules of its format. A JSON syntax checker, for example, can find missing commas or invalid quotation marks. Schema validation goes further: it checks whether data matches a defined structure, including expected fields and value types. Not every validator supports schema rules, so choose the tool that matches the check you need.</p>
+    <p style="color: #475569; line-height: 1.7; margin-bottom: 0;">A file can be valid JSON and still contain the wrong fields or values for your application. Likewise, a syntax check does not confirm that the data is accurate or complete. After fixing errors, use <a href="/compare/" style="color:#2563eb;">comparison tools</a> to review changes or <a href="/analyze/" style="color:#2563eb;">analysis tools</a> to understand the data.</p>
+  </section>
+
+<!-- Category FAQ -->
   <section style="max-width: 850px; margin: 0 auto;">
     <h2 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; text-align: center;">Validation FAQ</h2>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
